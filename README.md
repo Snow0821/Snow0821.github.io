@@ -16,6 +16,14 @@
 
 메뉴와 목차는 표준 링크입니다. 언어를 바꾸면 같은 페이지와 작업 필터·검색어를 유지합니다. 논문의 인용문과 BibTeX는 각 논문 아래에서 복사할 수 있습니다.
 
+## 홈의 정보 우선순위
+
+1. 첫 제목에서 어떤 일을 하는 사람인지 설명합니다.
+2. 연구와 강의에서 각각 한 사례를 고릅니다. 분야명만 읽어도 되는 목록은 색인에 두고, 홈에서는 대상이나 문제, 본인이 한 일, 이를 확인할 수 있는 상세 기록을 함께 제시합니다.
+3. 현재 역할과 CV는 사례 다음에 둡니다. 전체 건수, 세부 일정, 관련 프로젝트는 해당 컬렉션과 색인에서 보여줍니다.
+
+홈을 검토할 때 제목과 대표 사례 제목만 읽어 보고 전문 분야와 실제 작업을 설명할 수 있는지 확인합니다. 이는 편집 기준이며 방문자 검증은 별도로 진행합니다. [GOV.UK 콘텐츠 구성 지침](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/) · [Nielsen Norman Group 시각적 위계](https://www.nngroup.com/articles/principles-visual-design/)
+
 ## 이력 추가하기
 
 - 작업 색인의 주제 순서와 대표·관련 작업은 `data/portfolio-themes.json`에 기존 이력 ID로 지정합니다. 제목·요약·상세 링크는 공개 원본에서 가져옵니다.

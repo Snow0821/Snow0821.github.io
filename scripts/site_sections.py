@@ -12,7 +12,6 @@ from publications import detail as paper_detail, paper_title
 
 CAREER_SECTIONS = ('education', 'employment', 'teaching', 'training', 'credentials', 'awards', 'writing')
 KINDS = {'research': 'research', 'teaching': 'education', 'projects': 'development'}
-MEASURES = {'research': 'papers', 'teaching': 'courses', 'projects': 'software'}
 
 
 def page_head(title, description, lang):
@@ -75,27 +74,20 @@ def art(field):
     return f'<img class="plate-image" src="/assets/atlas-{field}.webp" width="1200" height="880" alt="">'
 
 
-def field_cover(field, lang, count, sample):
-    unit = label('archive.'+MEASURES[field],lang)
-    return f'''<a class="volume volume-{field}" href="{route(field,lang)}">
-<div class="plate">{art(field)}</div>
-<div class="volume-caption"><div class="volume-line"><h2>{label('archive.'+field,lang)}</h2><span class="volume-meta">{unit} · {count}</span></div>
-<p>{h(sample)}</p></div></a>'''
+def case_link(item, title, summary_key, lang):
+    return f'''<a class="volume volume-{item.field}" href="{h(item.url)}">
+<div class="volume-caption"><span class="case-field">{label('archive.'+item.field,lang)}</span>
+<h2>{h(title)}</h2><p>{label(summary_key,lang)}</p><small>{h(item.meta)}</small></div>
+<div class="plate">{art(item.field)}</div></a>'''
 
 
 def home(lang):
     items = entries(lang)
-    profile = DATA['profile']
-    representatives = {items[t['representative']].field: items[t['representative']] for t in reversed(themes())}
-    samples = {f: v.title for f, v in representatives.items()}
-    samples['research'] = samples['research'].split(':')[0] + ' · ' + representatives['research'].meta
-    covers = ''.join(field_cover(f,lang,sum(r.field == f for r in items.values()),samples[f]) for f in ('research','teaching'))
+    paper = items['2026']
+    course = items['goyang-educore-2026-08']
+    covers = case_link(paper,paper.title.split(':')[0],'home.wireContribution',lang)
+    covers += case_link(course,course.title,'home.goyangContribution',lang)
     work = anchor(route('work',lang),text('archive.all',lang),'text-link')
-    featured = []
-    for key in ('2026','incheon-ablearn-2026-11'):
-        item = items[key]
-        featured.append(f'''<li><a class="feature-link" href="{h(item.url)}"><span class="feature-kind">{label('archive.'+item.field,lang)}</span>
-<strong>{h(item.title)}</strong><small>{h(item.meta)}</small></a></li>''')
     roles = []
     for role in current_role_records():
         record = role.get('courseRecord') or role
@@ -104,15 +96,13 @@ def home(lang):
         roles.append(f'<li>{anchor(route("career",lang)+"#record-"+record["id"],title)}<small>{h(org)} · {h(period(record,lang))}</small></li>')
     documents_link = anchor(route('documents',lang),text('archive.documents',lang),'text-link')
     cv_link = anchor('/assets/'+cv_filename(lang),text('hero.cv',lang)+' (PDF)','text-link')
-    return f'''<header class="archive-mast"><h1>{label('archive.home',lang)}</h1>
-<div class="mast-bio"><p>{local(profile['intro'],lang).replace(chr(10),'<br> ')}</p><span>{label('hero.role',lang)}</span></div></header>
-<section class="volumes" aria-label="{label('archive.featured',lang)}">{covers}</section>
-<div class="home-spread"><section class="featured"><div class="section-heading"><h2>{label('home.selected',lang)}</h2>{work}</div>
-<ul class="feature-list">{''.join(featured)}</ul></section>
-<aside class="profile-note"><h2>{label('section.current_roles',lang)}</h2><ul>{''.join(roles)}</ul>
-{anchor(route('career',lang),text('home.allcareer',lang),'text-link')}</aside></div>
-<section class="profile-band" id="documents"><div><h2>{label('archive.profile',lang)}</h2><p>{label('hero.body',lang)}</p></div>
-<div>{documents_link}{cv_link}</div></section>'''
+    return f'''<header class="archive-mast"><p>{label('hero.role',lang)}</p>
+<h1>{label('hero.title1',lang)} <span>{label('hero.title2',lang)}</span></h1></header>
+<section class="volumes" aria-label="{label('home.selected',lang)}">{covers}</section>
+<div class="home-spread"><section class="profile-note"><h2>{label('section.current_roles',lang)}</h2><ul>{''.join(roles)}</ul>
+{anchor(route('career',lang),text('home.allcareer',lang),'text-link')}</section>
+<section class="home-resources" id="documents"><h2>{label('home.docs',lang)}</h2>
+<div>{cv_link}{documents_link}</div>{work}</section></div>'''
 
 
 def field_head(field, lang):

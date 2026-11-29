@@ -158,5 +158,7 @@
   "archive.teachingDesc": "생성형 AI 실습과 프로그래밍·알고리즘 교육",
   "archive.projectsDesc": "소프트웨어 개발과 팀 프로젝트",
   "archive.case": "대표 사례",
-  "archive.featured": "분야별 작업"
+  "archive.featured": "분야별 작업",
+  "home.wireContribution": "각 논리 게이트가 입력을 선택하는 방식을 학습해 신경망의 연결 구조를 정하는 방법을 제안했습니다.",
+  "home.goyangContribution": "고양시민에게 웹페이지 제작·배포와 Codex 업무 비서 만들기를 지도했습니다."
 }
