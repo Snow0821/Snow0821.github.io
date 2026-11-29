@@ -26,7 +26,7 @@
 
 *{box-sizing:border-box}
 html{color-scheme:light dark;scroll-padding-top:24px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--font-body-family,sans-serif);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--font-body-family,sans-serif);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 .shell{width:min(1152px,calc(100% - 112px));margin-inline:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.25em}
 a:hover,button:hover{color:var(--accent)}
@@ -217,4 +217,44 @@ html[lang="en"] .hero h1{letter-spacing:-.055em;font-size:clamp(42px,4.5vw,66px)
   html[lang="en"] .editorial-hero h1 { font-size: clamp(1.95rem,7.8vw,2.7rem); }
   .cover-art { height: clamp(9rem,42vw,13rem); }
   .editorial-hero .introduction { margin: .65rem 0 .8rem; }
+}
+
+@media screen {
+  .wordmark, .language-link, .site-nav a, .hero-actions a,
+  .document-links a, .paper-actions button, .contents a {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .language-link, .site-nav a {
+    min-inline-size: 44px;
+    justify-content: center;
+  }
+  .cover-art { border-radius: var(--panel-radius); }
+  .editorial-hero h1, html[lang] .page-intro h1 { letter-spacing: -.045em; }
+  .editorial-hero .secondary-link {
+    border: 1px solid var(--control-border);
+    border-radius: var(--control-radius);
+    padding-inline: 1rem;
+  }
+  :focus-visible { outline-width: 3px; }
+}
+@media screen and (max-width: 560px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 1rem;
+    padding-top: .25rem;
+  }
+  html[lang] .header-inner .wordmark { max-width: none; }
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    gap: .25rem;
+  }
+  .site-nav a { flex: 1 1 auto; padding-inline: .5rem; }
+  .language-link { grid-column: 2; grid-row: 1; border: 0; }
 }

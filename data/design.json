@@ -38,7 +38,7 @@
   "typography": {
     "webBody": 16,
     "webSecondary": 14,
-    "webTitle": "\"Nanum Myeongjo\", Georgia, \"Batang\", serif",
+    "webTitle": "\"Portfolio Sans\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "webBodyFamily": "\"Portfolio Sans\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
     "pdfBody": 10,
     "pdfSecondary": 9,
@@ -70,10 +70,10 @@
   },
   "paletteCandidates": {},
   "radius": {
-    "webPanel": 0,
+    "webPanel": 14,
     "webTable": 0,
     "pdfPanel": 5,
-    "webControl": 6
+    "webControl": 10
   },
   "artwork": {
     "field": "#23483E",
