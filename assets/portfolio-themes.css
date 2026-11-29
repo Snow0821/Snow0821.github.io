@@ -31,3 +31,12 @@
     min-block-size: 44px;
   }
 }
+
+@media screen {
+  .theme-branch {
+    background: var(--surface-container);
+    border-color: transparent;
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+  .theme-number { color: var(--accent); }
+}
