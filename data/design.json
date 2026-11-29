@@ -15,7 +15,11 @@
       "camel": "#B68D64",
       "table-meta": "#FAF8F4",
       "table-body": "#FFFFFF",
-      "date": "#475E54"
+      "date": "#475E54",
+      "surface-container": "#EEF2ED",
+      "surface-container-high": "#E5EBE5",
+      "secondary-container": "#CDE9DA",
+      "on-secondary-container": "#123529"
     },
     "dark": {
       "paper": "#212A27",
@@ -32,7 +36,11 @@
       "camel": "#B68D64",
       "table-meta": "#37392F",
       "table-body": "#293B35",
-      "date": "#B5CDC1"
+      "date": "#B5CDC1",
+      "surface-container": "#1C211E",
+      "surface-container-high": "#272D28",
+      "secondary-container": "#304D40",
+      "on-secondary-container": "#CEEADA"
     }
   },
   "typography": {
@@ -70,7 +78,7 @@
   },
   "paletteCandidates": {},
   "radius": {
-    "webPanel": 14,
+    "webPanel": 24,
     "webTable": 0,
     "pdfPanel": 5,
     "webControl": 10
