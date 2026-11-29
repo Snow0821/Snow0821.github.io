@@ -17,7 +17,8 @@ function attribute(markup, name) {
 }
 
 for (const lang of ['ko', 'en']) {
-  for (const tab of ['', 'portfolio', 'portfolio/research', 'portfolio/teaching', 'portfolio/projects', 'career', 'documents']) {
+  for (const tab of ['', 'portfolio', 'portfolio/research', 'portfolio/teaching', 'portfolio/projects', 'career', 'documents',
+    'portfolio/research/learning-to-wire', 'portfolio/research/ternary-vit', 'portfolio/research/sign-layers']) {
     const url = origin + route(lang, tab);
     const html = fs.readFileSync(path.join(root, route(lang, tab), 'index.html'), 'utf8');
     const menu = html.match(/<nav\b[^>]*\bsite-nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];

@@ -160,5 +160,19 @@
   "archive.case": "대표 사례",
   "archive.featured": "분야별 작업",
   "home.wireContribution": "각 논리 게이트가 입력을 선택하는 방식을 학습해 신경망의 연결 구조를 정하는 방법을 제안했습니다.",
-  "home.goyangContribution": "고양시민에게 웹페이지 제작·배포와 Codex 업무 비서 만들기를 지도했습니다."
+  "home.goyangContribution": "고양시민에게 웹페이지 제작·배포와 Codex 업무 비서 만들기를 지도했습니다.",
+  "study.open": "그림으로 읽기",
+  "study.back": "연구 목록",
+  "study.scene": "예시 조작과 단계별 해설",
+  "study.chapters": "해설 단계 선택",
+  "study.step": "{n}단계",
+  "study.play": "재생",
+  "study.pause": "일시정지",
+  "study.replay": "다시 재생",
+  "study.seek": "재생 위치",
+  "study.finding": "논문에서 확인한 결과",
+  "study.limit": "해석할 때 고려할 점",
+  "study.paper": "논문과 출처",
+  "study.record": "서지 정보와 인용",
+  "study.related": "다른 연구도 그림으로 읽기"
 }

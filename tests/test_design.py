@@ -9,7 +9,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from content import DATA, bibtex, reference
 from design import DESIGN, css_tokens
-from rendered_site import LANGUAGES, PAGES, ROOT, SECTIONS, DocumentParser, page, page_path, section, text
+from rendered_site import LANGUAGES, PAGES, ROOT, SECTIONS, STUDIES, DocumentParser, page, page_path, section, text
 
 
 def contrast(first, second):
@@ -124,12 +124,38 @@ class PublicDesignTests(unittest.TestCase):
             matches = page(lang, 'portfolio/research').findall('.//article[@id="paper-2026"]')
             self.assertEqual(len(matches), 1)
             article = matches[0]
-            self.assertEqual({a.text: a.get('href') for a in article.iter('a')}, {
+            actions = article.find('.//*[@class="paper-actions"]')
+            self.assertEqual({a.text: a.get('href') for a in actions.iter('a')}, {
                 'DOI': 'https://doi.org/' + doi,
                 'DBLP': 'https://dblp.org/rec/conf/ijcnn/ChoiK26',
             })
             for template in article.iter('template'):
                 self.assertIn(doi, ''.join(template.itertext()))
+
+    def test_each_paper_links_to_a_bilingual_walkthrough_with_a_static_explanation(self):
+        for lang in LANGUAGES:
+            directory = page(lang, 'portfolio/research')
+            for pid, slug in STUDIES.items():
+                tab = 'portfolio/research/'+slug
+                href = ('/en/' if lang == 'en' else '/') + tab + '/'
+                record = directory.find(f'.//*[@data-paper="{pid}"]')
+                self.assertIsNotNone(record.find(f'.//a[@href="{href}"]'))
+                self.assertIsNotNone(directory.find(f'.//aside//a[@href="{href}"]'))
+                reader = page(lang, tab)
+                notes = reader.findall('.//*[@data-note]')
+                self.assertEqual(len(notes), 3)
+                for note in notes:
+                    self.assertNotIn('hidden', note.attrib)
+                    self.assertTrue(text(note.find('h2')))
+                    self.assertTrue(text(note.find('p[@class="study-equation"]')))
+                self.assertEqual(len(reader.findall('.//*[@data-step]')), 3)
+                self.assertTrue(reader.find('.//*[@data-figure]').get('aria-label'))
+                self.assertEqual(len(reader.findall('.//*[@class="study-evidence"]/section')), 2)
+                self.assertTrue(any(a.get('href','').startswith('https://') for a in
+                                    reader.find('.//*[@class="study-sources"]').iter('a')))
+                self.assertEqual(len(reader.find('.//*[@class="study-related"]').findall('.//li/a')), 2)
+                self.assertEqual([s.get('src','').split('?')[0] for s in reader.iter('script')], [
+                    '/assets/site.js',f'/assets/study-{pid}.js','/assets/study-player.js'])
 
     def test_career_categories_have_navigable_headings_and_honest_empty_states(self):
         for lang in LANGUAGES:

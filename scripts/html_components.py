@@ -9,6 +9,9 @@ PATHS = {
     'teaching': 'portfolio/teaching/', 'projects': 'portfolio/projects/',
     'career': 'career/', 'documents': 'documents/',
 }
+STUDY_SLUGS = {'2026': 'learning-to-wire', '2025': 'ternary-vit', '2024': 'sign-layers'}
+for paper_id, slug in STUDY_SLUGS.items():
+    PATHS['study-' + paper_id] = PATHS['research'] + slug + '/'
 FIELDS = ('research', 'teaching', 'projects')
 
 
@@ -40,7 +43,7 @@ def nav(page, lang):
         state = ''
         if page == target:
             state = ' aria-current="page"'
-        elif (page in FIELDS and target == 'work') or (page == 'reader' and target == 'documents'):
+        elif (target == 'work' and (page in FIELDS or page.startswith('study-'))) or (page == 'reader' and target == 'documents'):
             state = ' aria-current="location"'
         links.append(f'<a href="{route(target,lang)}"{state}>{label("nav."+target,lang)}</a>')
     other = 'en' if lang == 'ko' else 'ko'

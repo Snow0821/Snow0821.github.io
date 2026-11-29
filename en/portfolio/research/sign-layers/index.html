@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17191E">
+<meta name="description" content="Slide one point up and down and classify it twice. First use the weights (2, −1). Then keep just their signs, (+1, −1).">
+<title>Which points change class when only the signs of the weights remain? · Choi Soon Ho</title>
+<link rel="canonical" href="https://snow0821.github.io/en/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="ko" href="https://snow0821.github.io/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="en" href="https://snow0821.github.io/en/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="x-default" href="https://snow0821.github.io/portfolio/research/sign-layers/">
+<style>:root{--paper:light-dark(#FAF9F6,#17191E);--ink:light-dark(#191B21,#F4F2ED);--secondary:light-dark(#53565F,#C0C3CA);--line:light-dark(#D0CFC9,#454851);--accent:light-dark(#263EB0,#ACBBFF);--tint:light-dark(#EFEFEA,#22252C);--selected:light-dark(#212936,#D3DCFF);--on-selected:light-dark(#FFFFFF,#182243);--beige:light-dark(#E8DFD0,#38382F);--tag-border:light-dark(#A2B2AB,#80988B);--control-border:light-dark(#858783,#858995);--camel:light-dark(#B68D64,#B68D64);--table-meta:light-dark(#FAF8F4,#37392F);--table-body:light-dark(#FFFFFF,#293B35);--date:light-dark(#4C525F,#BAC0CE);--font-body-size:16px;--font-secondary-size:14px;--font-body-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-weight:700;--space-unit:4px;--space-section:44px;--space-row:22px;--panel-radius:0px;--table-radius:0px;--teaching-period-width:18%;--teaching-provider-width:22%;--teaching-course-width:60%;--control-radius:0px;--art-field:#23483E;--art-muted:#87AC9E;--art-grid:#34594D;--brand-mint:#A8CFC3;--brand-beige:#E8DFD0;--brand-white:#FFFFFF;--brand-charcoal:#303735;}</style>
+<link rel="stylesheet" href="/assets/site.css?v=5b077779d21e">
+<script defer src="/assets/site.js?v=6a2d0a50c601"></script>
+<link rel="stylesheet" href="/assets/study.css?v=a6e418f9e910">
+<script defer src="/assets/study-2024.js?v=ba2a0c362275"></script>
+<script defer src="/assets/study-player.js?v=140f57ed12b6"></script>
+</head>
+<body data-page="study-2024">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="wordmark" href="/en/"><i class="mark" aria-hidden="true"></i>Choi Soon Ho</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="/en/portfolio/" aria-current="location">Work index</a><a href="/en/career/">Career</a><a href="/en/documents/">Documents</a></nav><a class="language-link" href="/portfolio/research/sign-layers/" hreflang="ko" lang="ko" aria-label="한국어">한국어</a>
+</div></header>
+<main id="main-content" class="shell"><article class="study">
+<header class="study-head"><div class="study-meta"><a href="/en/portfolio/research/">← Research</a>
+<span>2024 · KICS · Summer</span></div>
+<h1>Which points change class when only the signs of the weights remain?</h1><p>Slide one point up and down and classify it twice. First use the weights (2, −1). Then keep just their signs, (+1, −1).</p></header>
+<section class="study-viewer" data-study="2024" aria-label="Interactive example and its steps">
+<div class="study-stage" data-stage hidden>
+<div class="study-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img"
+ aria-label="Which points change class when only the signs of the weights remain?" focusable="false" data-figure></svg></div>
+<div class="study-transport"><button type="button" class="study-play" data-play
+ data-start="Play" data-pause="Pause"
+ data-replay="Replay"><span data-icon aria-hidden="true">▶</span>
+ <span data-play-label>Play</span></button>
+<input data-seek type="range" min="0" max="2" step="0.01" value="0" aria-label="Animation position"></div>
+<div class="study-params" data-params></div></div>
+<div class="study-reading"><div class="study-reading-top" data-chapters hidden>
+<div role="group" class="study-chapters" aria-label="Choose a step"><button type="button" data-step="0" aria-label="Step 1 · Draw the zero-score line" aria-controls="note-1">1</button><button type="button" data-step="1" aria-label="Step 2 · Keep the signs of the weights" aria-controls="note-2">2</button><button type="button" data-step="2" aria-label="Step 3 · Score the same point twice" aria-controls="note-3">3</button></div></div>
+<div class="study-notes"><section class="study-note" data-note id="note-1">
+<h2>Draw the zero-score line</h2><p>Take weights (2, −1) and zero bias. Double the horizontal coordinate and subtract the vertical coordinate to get a score, s. On the solid blue line the score is exactly zero.</p>
+<p class="study-equation">s = 2x₁ − x₂</p></section><section class="study-note" data-note id="note-2">
+<h2>Keep the signs of the weights</h2><p>The positive weight 2 becomes +1, and −1 stays −1. Both coordinates now have equal weight in magnitude. The new score s′ is zero along the dashed gold diagonal, where the coordinates are equal.</p>
+<p class="study-equation">(2, −1) → (+1, −1)     s′ = x₁ − x₂</p></section><section class="study-note" data-note id="note-3">
+<h2>Score the same point twice</h2><p>Hold the horizontal coordinate at 1 and move the point vertically. Between the lines, the original score is positive and the new score is negative. On either boundary one of the scores is zero.</p>
+<p class="study-equation">x₁ = 1,  1 &lt; x₂ &lt; 2  ⇒  s &gt; 0,  s′ &lt; 0</p></section></div>
+<span class="study-sr" data-step-status role="status"></span></div></section>
+<div class="study-evidence"><section><h2>What the paper found</h2>
+<p>The paper compared four layers on MNIST digits and CIFAR-100 images. Alongside a standard linear layer and two sign-based variants, 8-bit Bitlinear generally maintained high, stable accuracy. Of the sign-based variants, myLittleMisborn outscored mybitlinear in most settings. Its accuracy and loss fluctuated more as depth increased.</p></section><section><h2>Scope of the result</h2>
+<p>The experiments covered fully connected networks with widths from 4 to 1,024 and depths from 1 to 7, trained for 4–18 epochs depending on size. Larger networks and longer training remain open questions.</p></section></div>
+<section class="study-sources"><h2>Paper and sources</h2><p>Comparing accuracy of sign-quantized layers with linear layer in small models</p>
+<div><a class="source-link" href="https://conf.kics.or.kr/sites/2024s/media?key=site%2F2024s%2Fabs%2F0492-SLHQK.pdf">KICS paper PDF · Experiments and Figures 1–3</a> <a class="source-link" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11906215">DBpia · Authors and conference record</a> <a class="source-link" href="/en/portfolio/research/#paper-2024">Publication record and citation</a></div></section>
+<nav class="study-related" aria-label="Explore another paper"><h2>Explore another paper</h2>
+<ul><li><a href="/en/portfolio/research/learning-to-wire/"><small>2026</small><span>Can moving one wire change the answer of the same AND gate?</span><i aria-hidden="true">↗</i></a></li><li><a href="/en/portfolio/research/ternary-vit/"><small>2025</small><span>How can zeros and ones represent the weights −1, 0 and +1?</span><i aria-hidden="true">↗</i></a></li></ul></nav></article></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-id"><strong>Choi Soon Ho</strong><span>Last updated <time datetime="2026-11-18">2026.11.18</time></span></div>
+<nav class="social-links" aria-label="External profiles"><a href="https://www.linkedin.com/in/snowian">LinkedIn</a><a href="https://github.com/Snow0821">GitHub</a><a href="https://scholar.google.com/citations?user=vHEqI8oAAAAJ">Google Scholar</a><a href="mailto:sosaror@gmail.com">Email</a></nav>
+</div></footer>
+</body>
+</html>

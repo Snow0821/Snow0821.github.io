@@ -1,0 +1,71 @@
+{
+  "question": {
+    "ko": "0과 1로 가중치 −1, 0, +1을 어떻게 표현할까?",
+    "en": "How can zeros and ones represent the weights −1, 0 and +1?"
+  },
+  "lead": {
+    "ko": "이미지 분류 모델의 선형층에서 한 출력을 계산하는 과정을 세 수로 줄여 봅니다. 가운데 가중치를 바꾸면 같은 입력이 어느 쪽 합에 들어가는지 볼 수 있습니다.",
+    "en": "Follow one output of a vision transformer's linear layer using just three inputs. Change the middle weight to see which sum its input belongs to."
+  },
+  "steps": [
+    {
+      "title": {
+        "ko": "입력마다 부호를 정한다",
+        "en": "Give each input a sign"
+      },
+      "caption": {
+        "ko": "가중치 +1은 입력을 그대로 더하고, 0은 건너뛰고, −1은 뺀다는 뜻입니다. 가운데 입력 2의 가중치를 바꿔 보세요. 아래 줄에서 이 입력의 기여가 달라집니다.",
+        "en": "A weight of +1 adds its input, 0 skips it, and −1 subtracts it. Try changing the weight on the middle input, 2. The bottom row shows how much it contributes."
+      },
+      "equation": {
+        "ko": "x = (4, 2, 3)\nw = (+1, w₂, −1)",
+        "en": "x = (4, 2, 3)\nw = (+1, w₂, −1)"
+      }
+    },
+    {
+      "title": {
+        "ko": "가중치를 두 줄로 나눈다",
+        "en": "Split the weights into two rows"
+      },
+      "caption": {
+        "ko": "이 예제에서는 가중치가 +1이면 윗줄 P에 1을, −1이면 아랫줄 N에 1을 놓습니다. 가중치가 0이면 두 칸 모두 0입니다. 각 열에서 P와 N의 차를 읽으면 원래 가중치가 나옵니다.",
+        "en": "In this example, put a 1 in the top row, P, for a positive weight and a 1 in the bottom row, N, for a negative weight. A zero weight leaves both cells at zero. Subtract the two bits in any column to recover its weight."
+      },
+      "equation": {
+        "ko": "w = P − N",
+        "en": "w = P − N"
+      }
+    },
+    {
+      "title": {
+        "ko": "두 줄의 합을 빼서 출력을 구한다",
+        "en": "Subtract the two sums"
+      },
+      "caption": {
+        "ko": "각 줄에서 1이 있던 칸에 그 칸의 입력값을 넣고 더합니다. 윗줄의 합에서 아랫줄의 합을 빼면 첫 장면의 세 곱을 더한 값과 같습니다. 가운데 가중치를 바꾸며 확인해 보세요.",
+        "en": "In each row, replace every 1 with the input above it and add the row. Subtract the lower sum from the upper sum. The result equals the sum of the three products in the first scene for every middle weight."
+      },
+      "equation": {
+        "ko": "y = P·x − N·x = w·x",
+        "en": "y = P·x − N·x = w·x"
+      }
+    }
+  ],
+  "finding": {
+    "ko": "논문은 CAS-ViT-xs의 선형층(torch.nn.Linear)을 이진화한 삼진 가중치 층으로 교체해 CIFAR-100 이미지 분류를 실험했습니다. 두 모델의 훈련 정확도는 모두 100%에 가까워졌습니다. 분류 정확도는 교체 모델이 기존 모델보다 낮았습니다.",
+    "en": "The authors replaced the linear layers (torch.nn.Linear) in CAS-ViT-xs with layers that use the binary decomposition of ternary weights. On CIFAR-100, training accuracy approached 100% for both models. The authors report lower classification accuracy for the modified model."
+  },
+  "limit": {
+    "ko": "위의 세 수는 계산을 보여주기 위한 예시입니다. 등식이 보장하는 범위는 같은 입력과 삼진 가중치로 계산한 선형층의 출력입니다. 가중치를 삼진화해 학습한 모델의 분류 정확도는 따로 측정해야 합니다.",
+    "en": "The three inputs are illustrative. The identity preserves a linear layer's output for a given input and fixed ternary weights. Classification accuracy after training a model with ternary weights is a separate experimental question."
+  },
+  "sources": [
+    {
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12132696",
+      "label": {
+        "ko": "한국통신학회 동계종합학술발표회 논문 · 668–669쪽",
+        "en": "KICS Winter Conference paper · pp. 668–669"
+      }
+    }
+  ]
+}

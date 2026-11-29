@@ -160,5 +160,19 @@
   "archive.case": "Featured case",
   "archive.featured": "Work by field",
   "home.wireContribution": "We proposed learning which inputs each logic gate uses to determine how the network is connected.",
-  "home.goyangContribution": "I taught Goyang residents to build and deploy websites and create a work assistant with Codex."
+  "home.goyangContribution": "I taught Goyang residents to build and deploy websites and create a work assistant with Codex.",
+  "study.open": "Visual walkthrough",
+  "study.back": "Research",
+  "study.scene": "Interactive example and its steps",
+  "study.chapters": "Choose a step",
+  "study.step": "Step {n}",
+  "study.play": "Play",
+  "study.pause": "Pause",
+  "study.replay": "Replay",
+  "study.seek": "Animation position",
+  "study.finding": "What the paper found",
+  "study.limit": "Scope of the result",
+  "study.paper": "Paper and sources",
+  "study.record": "Publication record and citation",
+  "study.related": "Explore another paper"
 }

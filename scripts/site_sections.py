@@ -8,6 +8,7 @@ from content import (
 )
 from html_components import anchor, field_nav, h, label, local, route
 from publications import detail as paper_detail, paper_title
+from visual_studies import load_studies
 
 
 CAREER_SECTIONS = ('education', 'employment', 'teaching', 'training', 'credentials', 'awards', 'writing')
@@ -113,12 +114,14 @@ def field_head(field, lang):
 
 def research(lang):
     records = papers()
-    toc = [(f"paper-{p['id']}",paper_title(p,lang)) for p in records]
+    questions = ''.join(anchor(route('study-'+pid, lang), f'{pid} · '+localized(study['question'], lang))
+                        for pid, study in load_studies().items())
     body = ''.join(paper_detail(p,lang) for p in records)
     chart = f'''<figure class="quant-figure"><a href="#paper-2025"><img src="/assets/ternary-quantization.png" width="1536" height="924" loading="lazy" alt="{label('figure.alt',lang)}"></a>
 <figcaption><strong>{label('figure.name',lang)}</strong><span>{label('figure.caption',lang)}</span></figcaption></figure>'''
     return field_head('research',lang)+f'''<div class="reading-grid"><aside class="reading-rail">
-<h2>{label('works.papers',lang)}</h2>{contents(toc,lang)}{chart}</aside><div class="reading-body" id="papers">{body}</div></div>'''
+<h2>{label('study.open',lang)}</h2><nav class="contents" aria-label="{label('study.open',lang)}">{questions}</nav>
+{chart}</aside><div class="reading-body" id="papers">{body}</div></div>'''
 
 
 def teaching(lang):

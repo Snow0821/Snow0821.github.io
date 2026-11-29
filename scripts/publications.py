@@ -1,6 +1,6 @@
 """Published papers viewed from one localized record and its canonical citation."""
 from content import DATA, bibtex, display_authors, localized, publication_links, reference, venue_details
-from html_components import anchor, h, label, local
+from html_components import STUDY_SLUGS, anchor, h, label, local, route
 
 
 def paper_title(paper, lang):
@@ -19,11 +19,16 @@ def detail(paper, lang):
     else:
         sources = anchor(paper['url'], label('works.publication_link', lang), 'source-link')
     topics = ' / '.join(local(t,lang) for t in paper.get('topics',[]))
+    visual = ''
+    if paper['id'] in STUDY_SLUGS:
+        caption = label('study.open', lang)
+        visual = (f'<p><a class="text-link paper-study" href="{route("study-"+pid,lang)}" '
+                  f'aria-label="{caption} · {title}"><span aria-hidden="true">▷</span> {caption}</a></p>')
     return f'''<article class="paper record-row" id="paper-{pid}" data-paper="{pid}">
 <div class="row-margin"><span class="year">{paper['year']}</span><span>{venue}</span></div>
 <div><h2>{title}</h2><p class="byline">{authors}</p>
 <p class="bibliography">{h(venue_details(paper,lang))}</p>{description}
-<p class="paper-topics">{topics}</p>
+<p class="paper-topics">{topics}</p>{visual}
 <div class="paper-actions" data-success="{label('works.copied', lang)}" data-failure="{label('works.failed',lang)}">
 {sources}
 <button type="button" data-copy="ref-{pid}">{label('works.citation',lang)}</button>
