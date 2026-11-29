@@ -1,0 +1,50 @@
+{
+  "question": {
+    "ko": "같은 AND 게이트에 다른 입력선을 꽂으면 답이 달라질까?",
+    "en": "Can moving one wire change the answer of the same AND gate?"
+  },
+  "lead": {
+    "ko": "AND는 두 입력이 모두 1일 때만 1을 냅니다. 입력 세 개와 게이트 하나로, 어느 값을 고르느냐가 계산을 어떻게 바꾸는지 살펴보세요.",
+    "en": "An AND gate returns 1 only when both inputs are 1. With three bits and one gate, see how the choice of inputs shapes the calculation."
+  },
+  "finding": {
+    "ko": "논문의 OSLGN은 각 게이트가 이전 층에서 읽을 입력 두 개와 적용할 불 연산 한 개를 함께 학습합니다. 이 선택을 따라가면 회로와 같은 계산을 하는 불 식을 정확히 얻을 수 있습니다. 이진화한 손글씨 숫자 데이터(MNIST) 실험에서 입력 선택 학습은 수렴에 중요했고, 가까운 입력을 우선하도록 초기화하면 일반화 성능이 높아졌습니다. 깊이 8인 모델의 분류 정확도는 98.4%였습니다.",
+    "en": "Each OSLGN gate learns which two inputs to read from the previous layer and which Boolean operation to apply. Following these choices yields an exact Boolean expression for the circuit. On binarized MNIST, learning the input choices was important for convergence, and initially favoring nearby inputs improved generalization. The depth-8 model classified digits with 98.4% accuracy."
+  },
+  "limit": {
+    "ko": "그림에서는 배선의 효과를 보기 위해 AND를 고정하고 선을 직접 옮깁니다. 실제 모델은 16가지 이항 불 연산 중 하나를 고르고, 입력 선택에는 직선 통과 추정량(STE)을 사용합니다. 처음에는 가까운 입력을 우선하지만 학습 과정에서 먼 입력도 선택할 수 있습니다.",
+    "en": "The diagram holds AND fixed and moves a wire by hand to isolate the effect of wiring. The model chooses among 16 binary Boolean operations and uses a straight-through estimator (STE) for operand selection. Its initial preference for nearby inputs still allows distant connections."
+  },
+  "steps": [
+    {
+      "title": {"ko": "세 값에서 시작하기", "en": "Start with three bits"},
+      "caption": {
+        "ko": "왼쪽은 이전 층의 세 값입니다. 첫째는 1, 둘째는 0입니다. 셋째 값 x₃은 직접 바꿀 수 있습니다. AND의 두 입력 A와 B는 아직 비어 있습니다.",
+        "en": "The previous layer supplies three bits. The first is 1, the second is 0, and you can set the third, x₃. The gate’s two input sockets, A and B, are empty."
+      },
+      "equation": {"ko": "x₁ = 1,   x₂ = 0,   x₃ ∈ {0, 1}", "en": "x₁ = 1,   x₂ = 0,   x₃ ∈ {0, 1}"}
+    },
+    {
+      "title": {"ko": "두 입력 연결하기", "en": "Connect two operands"},
+      "caption": {
+        "ko": "A에는 첫째 값 x₁을, B에는 둘째 값 x₂를 연결합니다. AND가 읽는 값은 1과 0이므로 출력은 0입니다. 셋째 값은 이 계산에 들어가지 않습니다.",
+        "en": "Connect the first bit, x₁, to A and the second, x₂, to B. The AND gate reads 1 and 0, so it returns 0. The third bit plays no part in this calculation."
+      },
+      "equation": {"ko": "x₁ ∧ x₂ = 1 ∧ 0 = 0", "en": "x₁ ∧ x₂ = 1 ∧ 0 = 0"}
+    },
+    {
+      "title": {"ko": "선 하나 옮겨 보기", "en": "Move just one wire"},
+      "caption": {
+        "ko": "B의 선을 셋째 값 x₃으로 옮깁니다. A는 여전히 1이므로 출력은 이제 x₃을 따릅니다. x₃을 1과 0으로 바꿔 어느 경우에 앞 단계와 답이 달라지는지 확인해 보세요.",
+        "en": "Move the B wire to the third bit, x₃. A still reads 1, so the output now follows x₃. Try both 1 and 0. Which choice gives a different answer from the previous step?"
+      },
+      "equation": {"ko": "x₁ ∧ x₃ = 1 ∧ x₃ = x₃", "en": "x₁ ∧ x₃ = 1 ∧ x₃ = x₃"}
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://ieeexplore.ieee.org/abstract/document/11729684/",
+      "label": {"ko": "IEEE 논문 초록 · IJCNN 2026", "en": "IEEE paper abstract · IJCNN 2026"}
+    }
+  ]
+}

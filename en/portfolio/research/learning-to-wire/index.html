@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17191E">
+<meta name="description" content="An AND gate returns 1 only when both inputs are 1. With three bits and one gate, see how the choice of inputs shapes the calculation.">
+<title>Can moving one wire change the answer of the same AND gate? · Choi Soon Ho</title>
+<link rel="canonical" href="https://snow0821.github.io/en/portfolio/research/learning-to-wire/">
+<link rel="alternate" hreflang="ko" href="https://snow0821.github.io/portfolio/research/learning-to-wire/">
+<link rel="alternate" hreflang="en" href="https://snow0821.github.io/en/portfolio/research/learning-to-wire/">
+<link rel="alternate" hreflang="x-default" href="https://snow0821.github.io/portfolio/research/learning-to-wire/">
+<style>:root{--paper:light-dark(#FAF9F6,#17191E);--ink:light-dark(#191B21,#F4F2ED);--secondary:light-dark(#53565F,#C0C3CA);--line:light-dark(#D0CFC9,#454851);--accent:light-dark(#263EB0,#ACBBFF);--tint:light-dark(#EFEFEA,#22252C);--selected:light-dark(#212936,#D3DCFF);--on-selected:light-dark(#FFFFFF,#182243);--beige:light-dark(#E8DFD0,#38382F);--tag-border:light-dark(#A2B2AB,#80988B);--control-border:light-dark(#858783,#858995);--camel:light-dark(#B68D64,#B68D64);--table-meta:light-dark(#FAF8F4,#37392F);--table-body:light-dark(#FFFFFF,#293B35);--date:light-dark(#4C525F,#BAC0CE);--font-body-size:16px;--font-secondary-size:14px;--font-body-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-weight:700;--space-unit:4px;--space-section:44px;--space-row:22px;--panel-radius:0px;--table-radius:0px;--teaching-period-width:18%;--teaching-provider-width:22%;--teaching-course-width:60%;--control-radius:0px;--art-field:#23483E;--art-muted:#87AC9E;--art-grid:#34594D;--brand-mint:#A8CFC3;--brand-beige:#E8DFD0;--brand-white:#FFFFFF;--brand-charcoal:#303735;}</style>
+<link rel="stylesheet" href="/assets/site.css?v=5b077779d21e">
+<script defer src="/assets/site.js?v=6a2d0a50c601"></script>
+<link rel="stylesheet" href="/assets/study.css?v=a6e418f9e910">
+<script defer src="/assets/study-2026.js?v=99aae352d567"></script>
+<script defer src="/assets/study-player.js?v=140f57ed12b6"></script>
+</head>
+<body data-page="study-2026">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="wordmark" href="/en/"><i class="mark" aria-hidden="true"></i>Choi Soon Ho</a>
+<nav class="site-nav" aria-label="Main navigation"><a href="/en/portfolio/" aria-current="location">Work index</a><a href="/en/career/">Career</a><a href="/en/documents/">Documents</a></nav><a class="language-link" href="/portfolio/research/learning-to-wire/" hreflang="ko" lang="ko" aria-label="한국어">한국어</a>
+</div></header>
+<main id="main-content" class="shell"><article class="study">
+<header class="study-head"><div class="study-meta"><a href="/en/portfolio/research/">← Research</a>
+<span>2026 · IJCNN</span></div>
+<h1>Can moving one wire change the answer of the same AND gate?</h1><p>An AND gate returns 1 only when both inputs are 1. With three bits and one gate, see how the choice of inputs shapes the calculation.</p></header>
+<section class="study-viewer" data-study="2026" aria-label="Interactive example and its steps">
+<div class="study-stage" data-stage hidden>
+<div class="study-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img"
+ aria-label="Can moving one wire change the answer of the same AND gate?" focusable="false" data-figure></svg></div>
+<div class="study-transport"><button type="button" class="study-play" data-play
+ data-start="Play" data-pause="Pause"
+ data-replay="Replay"><span data-icon aria-hidden="true">▶</span>
+ <span data-play-label>Play</span></button>
+<input data-seek type="range" min="0" max="2" step="0.01" value="0" aria-label="Animation position"></div>
+<div class="study-params" data-params></div></div>
+<div class="study-reading"><div class="study-reading-top" data-chapters hidden>
+<div role="group" class="study-chapters" aria-label="Choose a step"><button type="button" data-step="0" aria-label="Step 1 · Start with three bits" aria-controls="note-1">1</button><button type="button" data-step="1" aria-label="Step 2 · Connect two operands" aria-controls="note-2">2</button><button type="button" data-step="2" aria-label="Step 3 · Move just one wire" aria-controls="note-3">3</button></div></div>
+<div class="study-notes"><section class="study-note" data-note id="note-1">
+<h2>Start with three bits</h2><p>The previous layer supplies three bits. The first is 1, the second is 0, and you can set the third, x₃. The gate’s two input sockets, A and B, are empty.</p>
+<p class="study-equation">x₁ = 1,   x₂ = 0,   x₃ ∈ {0, 1}</p></section><section class="study-note" data-note id="note-2">
+<h2>Connect two operands</h2><p>Connect the first bit, x₁, to A and the second, x₂, to B. The AND gate reads 1 and 0, so it returns 0. The third bit plays no part in this calculation.</p>
+<p class="study-equation">x₁ ∧ x₂ = 1 ∧ 0 = 0</p></section><section class="study-note" data-note id="note-3">
+<h2>Move just one wire</h2><p>Move the B wire to the third bit, x₃. A still reads 1, so the output now follows x₃. Try both 1 and 0. Which choice gives a different answer from the previous step?</p>
+<p class="study-equation">x₁ ∧ x₃ = 1 ∧ x₃ = x₃</p></section></div>
+<span class="study-sr" data-step-status role="status"></span></div></section>
+<div class="study-evidence"><section><h2>What the paper found</h2>
+<p>Each OSLGN gate learns which two inputs to read from the previous layer and which Boolean operation to apply. Following these choices yields an exact Boolean expression for the circuit. On binarized MNIST, learning the input choices was important for convergence, and initially favoring nearby inputs improved generalization. The depth-8 model classified digits with 98.4% accuracy.</p></section><section><h2>Scope of the result</h2>
+<p>The diagram holds AND fixed and moves a wire by hand to isolate the effect of wiring. The model chooses among 16 binary Boolean operations and uses a straight-through estimator (STE) for operand selection. Its initial preference for nearby inputs still allows distant connections.</p></section></div>
+<section class="study-sources"><h2>Paper and sources</h2><p>Learning to Wire: End-to-End Operand Selection for Symbolic Logic Networks</p>
+<div><a class="source-link" href="https://ieeexplore.ieee.org/abstract/document/11729684/">IEEE paper abstract · IJCNN 2026</a> <a class="source-link" href="/en/portfolio/research/#paper-2026">Publication record and citation</a></div></section>
+<nav class="study-related" aria-label="Explore another paper"><h2>Explore another paper</h2>
+<ul><li><a href="/en/portfolio/research/ternary-vit/"><small>2025</small><span>How can zeros and ones represent the weights −1, 0 and +1?</span><i aria-hidden="true">↗</i></a></li><li><a href="/en/portfolio/research/sign-layers/"><small>2024</small><span>Which points change class when only the signs of the weights remain?</span><i aria-hidden="true">↗</i></a></li></ul></nav></article></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-id"><strong>Choi Soon Ho</strong><span>Last updated <time datetime="2026-11-18">2026.11.18</time></span></div>
+<nav class="social-links" aria-label="External profiles"><a href="https://www.linkedin.com/in/snowian">LinkedIn</a><a href="https://github.com/Snow0821">GitHub</a><a href="https://scholar.google.com/citations?user=vHEqI8oAAAAJ">Google Scholar</a><a href="mailto:sosaror@gmail.com">Email</a></nav>
+</div></footer>
+</body>
+</html>

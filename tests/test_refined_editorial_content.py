@@ -82,7 +82,7 @@ class RefinedEditorialContentTests(unittest.TestCase):
             for lang in ['ko', 'en']:
                 self.assertTrue(display_authors(paper, lang)[0].startswith(expected[paper['id']][0]))
             for lang in ('ko','en'):
-                article = page(lang, 'portfolio').find(f'.//*[@data-paper="{paper["id"]}"]')
+                article = page(lang, 'portfolio/research').find(f'.//*[@data-paper="{paper["id"]}"]')
                 for name in expected[paper['id']]:
                     self.assertIn(name, text(article))
         self.assertEqual(DATA['profile']['name']['en'], 'Choi Soon Ho')

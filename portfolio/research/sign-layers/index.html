@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF9F6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17191E">
+<meta name="description" content="점 하나를 위아래로 움직여 두 번 분류해 보세요. 첫 계산에는 가중치 (2, −1)을 쓰고, 두 번째에는 각 가중치의 부호만 남긴 (+1, −1)을 씁니다.">
+<title>가중치의 부호만 남기면 어떤 점의 판정이 바뀔까? · 최순호</title>
+<link rel="canonical" href="https://snow0821.github.io/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="ko" href="https://snow0821.github.io/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="en" href="https://snow0821.github.io/en/portfolio/research/sign-layers/">
+<link rel="alternate" hreflang="x-default" href="https://snow0821.github.io/portfolio/research/sign-layers/">
+<style>:root{--paper:light-dark(#FAF9F6,#17191E);--ink:light-dark(#191B21,#F4F2ED);--secondary:light-dark(#53565F,#C0C3CA);--line:light-dark(#D0CFC9,#454851);--accent:light-dark(#263EB0,#ACBBFF);--tint:light-dark(#EFEFEA,#22252C);--selected:light-dark(#212936,#D3DCFF);--on-selected:light-dark(#FFFFFF,#182243);--beige:light-dark(#E8DFD0,#38382F);--tag-border:light-dark(#A2B2AB,#80988B);--control-border:light-dark(#858783,#858995);--camel:light-dark(#B68D64,#B68D64);--table-meta:light-dark(#FAF8F4,#37392F);--table-body:light-dark(#FFFFFF,#293B35);--date:light-dark(#4C525F,#BAC0CE);--font-body-size:16px;--font-secondary-size:14px;--font-body-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-family:"Portfolio Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;--font-display-weight:700;--space-unit:4px;--space-section:44px;--space-row:22px;--panel-radius:0px;--table-radius:0px;--teaching-period-width:18%;--teaching-provider-width:22%;--teaching-course-width:60%;--control-radius:0px;--art-field:#23483E;--art-muted:#87AC9E;--art-grid:#34594D;--brand-mint:#A8CFC3;--brand-beige:#E8DFD0;--brand-white:#FFFFFF;--brand-charcoal:#303735;}</style>
+<link rel="stylesheet" href="/assets/site.css?v=5b077779d21e">
+<script defer src="/assets/site.js?v=6a2d0a50c601"></script>
+<link rel="stylesheet" href="/assets/study.css?v=a6e418f9e910">
+<script defer src="/assets/study-2024.js?v=ba2a0c362275"></script>
+<script defer src="/assets/study-player.js?v=140f57ed12b6"></script>
+</head>
+<body data-page="study-2024">
+<a class="skip-link" href="#main-content">본문으로 바로가기</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="wordmark" href="/"><i class="mark" aria-hidden="true"></i>최순호</a>
+<nav class="site-nav" aria-label="주 메뉴"><a href="/portfolio/" aria-current="location">작업 색인</a><a href="/career/">전체 이력</a><a href="/documents/">문서</a></nav><a class="language-link" href="/en/portfolio/research/sign-layers/" hreflang="en" lang="en" aria-label="English">EN</a>
+</div></header>
+<main id="main-content" class="shell"><article class="study">
+<header class="study-head"><div class="study-meta"><a href="/portfolio/research/">← 연구 목록</a>
+<span>2024 · 한국통신학회 · 하계</span></div>
+<h1>가중치의 부호만 남기면 어떤 점의 판정이 바뀔까?</h1><p>점 하나를 위아래로 움직여 두 번 분류해 보세요. 첫 계산에는 가중치 (2, −1)을 쓰고, 두 번째에는 각 가중치의 부호만 남긴 (+1, −1)을 씁니다.</p></header>
+<section class="study-viewer" data-study="2024" aria-label="예시 조작과 단계별 해설">
+<div class="study-stage" data-stage hidden>
+<div class="study-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img"
+ aria-label="가중치의 부호만 남기면 어떤 점의 판정이 바뀔까?" focusable="false" data-figure></svg></div>
+<div class="study-transport"><button type="button" class="study-play" data-play
+ data-start="재생" data-pause="일시정지"
+ data-replay="다시 재생"><span data-icon aria-hidden="true">▶</span>
+ <span data-play-label>재생</span></button>
+<input data-seek type="range" min="0" max="2" step="0.01" value="0" aria-label="재생 위치"></div>
+<div class="study-params" data-params></div></div>
+<div class="study-reading"><div class="study-reading-top" data-chapters hidden>
+<div role="group" class="study-chapters" aria-label="해설 단계 선택"><button type="button" data-step="0" aria-label="1단계 · 점수 0을 선으로 그리기" aria-controls="note-1">1</button><button type="button" data-step="1" aria-label="2단계 · 가중치의 부호만 남기기" aria-controls="note-2">2</button><button type="button" data-step="2" aria-label="3단계 · 같은 점을 두 번 판정하기" aria-controls="note-3">3</button></div></div>
+<div class="study-notes"><section class="study-note" data-note id="note-1">
+<h2>점수 0을 선으로 그리기</h2><p>가중치가 (2, −1)이고 편향이 0인 예시입니다. 가로 좌표의 두 배에서 세로 좌표를 빼면 점수 s가 됩니다. 파란 실선 위에서는 그 점수가 정확히 0입니다.</p>
+<p class="study-equation">s = 2x₁ − x₂</p></section><section class="study-note" data-note id="note-2">
+<h2>가중치의 부호만 남기기</h2><p>양수 2는 +1, 음수 −1은 −1이 됩니다. 가로와 세로 좌표의 영향력이 같아지면서 새 점수 s′는 두 좌표가 같은 곳에서 0이 됩니다. 금색 점선이 그 경계입니다.</p>
+<p class="study-equation">(2, −1) → (+1, −1)     s′ = x₁ − x₂</p></section><section class="study-note" data-note id="note-3">
+<h2>같은 점을 두 번 판정하기</h2><p>가로 좌표를 1로 고정하고 세로 좌표를 움직여 보세요. 두 선 사이에 놓인 점은 원래 점수가 양수이고 새 점수가 음수입니다. 경계에 닿으면 두 점수 중 하나가 0이 됩니다.</p>
+<p class="study-equation">x₁ = 1,  1 &lt; x₂ &lt; 2  ⇒  s &gt; 0,  s′ &lt; 0</p></section></div>
+<span class="study-sr" data-step-status role="status"></span></div></section>
+<div class="study-evidence"><section><h2>논문에서 확인한 결과</h2>
+<p>MNIST 손글씨 숫자와 CIFAR-100 사물 이미지로 일반 선형층, 8비트 Bitlinear, 부호 양자화 변형 두 종류를 비교했습니다. 8비트 Bitlinear는 대체로 높은 정확도를 안정적으로 유지했습니다. 두 변형 중 myLittleMisborn은 대부분의 설정에서 mybitlinear보다 정확도가 높았고, 깊이가 커질수록 정확도와 손실의 변동도 커졌습니다.</p></section><section><h2>해석할 때 고려할 점</h2>
+<p>실험은 너비 4~1024, 깊이 1~7의 완전연결 모델을 크기에 따라 4~18에포크 학습한 범위입니다. 더 큰 모델이나 더 긴 학습에도 같은 결과가 나올지는 추가 실험이 필요합니다.</p></section></div>
+<section class="study-sources"><h2>논문과 출처</h2><p>Comparing accuracy of sign-quantized layers with linear layer in small models</p>
+<div><a class="source-link" href="https://conf.kics.or.kr/sites/2024s/media?key=site%2F2024s%2Fabs%2F0492-SLHQK.pdf">한국통신학회 논문 PDF · 실험과 그림 1–3</a> <a class="source-link" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11906215">DBpia · 저자와 학술대회 수록 정보</a> <a class="source-link" href="/portfolio/research/#paper-2024">서지 정보와 인용</a></div></section>
+<nav class="study-related" aria-label="다른 연구도 그림으로 읽기"><h2>다른 연구도 그림으로 읽기</h2>
+<ul><li><a href="/portfolio/research/learning-to-wire/"><small>2026</small><span>같은 AND 게이트에 다른 입력선을 꽂으면 답이 달라질까?</span><i aria-hidden="true">↗</i></a></li><li><a href="/portfolio/research/ternary-vit/"><small>2025</small><span>0과 1로 가중치 −1, 0, +1을 어떻게 표현할까?</span><i aria-hidden="true">↗</i></a></li></ul></nav></article></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-id"><strong>최순호</strong><span>최종 업데이트 <time datetime="2026-11-18">2026.11.18</time></span></div>
+<nav class="social-links" aria-label="외부 프로필"><a href="https://www.linkedin.com/in/snowian">LinkedIn</a><a href="https://github.com/Snow0821">GitHub</a><a href="https://scholar.google.com/citations?user=vHEqI8oAAAAJ">Google Scholar</a><a href="mailto:sosaror@gmail.com">이메일</a></nav>
+</div></footer>
+</body>
+</html>

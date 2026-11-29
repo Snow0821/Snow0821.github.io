@@ -1,38 +1,38 @@
 {
   "palette": {
     "light": {
-      "paper": "#F7F5EF",
-      "ink": "#303735",
-      "secondary": "#4E5D59",
-      "line": "#CCCFC5",
-      "accent": "#285D50",
-      "tint": "#E7EFEB",
-      "selected": "#285D50",
+      "paper": "#FAF9F6",
+      "ink": "#191B21",
+      "secondary": "#53565F",
+      "line": "#D0CFC9",
+      "accent": "#263EB0",
+      "tint": "#EFEFEA",
+      "selected": "#212936",
       "on-selected": "#FFFFFF",
       "beige": "#E8DFD0",
       "tag-border": "#A2B2AB",
-      "control-border": "#78847E",
+      "control-border": "#858783",
       "camel": "#B68D64",
       "table-meta": "#FAF8F4",
       "table-body": "#FFFFFF",
-      "date": "#475E54"
+      "date": "#4C525F"
     },
     "dark": {
-      "paper": "#212A27",
-      "ink": "#F5F2E9",
-      "secondary": "#C4CFC8",
-      "line": "#4E6158",
-      "accent": "#A8CFC3",
-      "tint": "#2C3933",
-      "selected": "#A8CFC3",
-      "on-selected": "#203C32",
+      "paper": "#17191E",
+      "ink": "#F4F2ED",
+      "secondary": "#C0C3CA",
+      "line": "#454851",
+      "accent": "#ACBBFF",
+      "tint": "#22252C",
+      "selected": "#D3DCFF",
+      "on-selected": "#182243",
       "beige": "#38382F",
       "tag-border": "#80988B",
-      "control-border": "#879C91",
+      "control-border": "#858995",
       "camel": "#B68D64",
       "table-meta": "#37392F",
       "table-body": "#293B35",
-      "date": "#B5CDC1"
+      "date": "#BAC0CE"
     }
   },
   "typography": {
@@ -61,7 +61,7 @@
     22,
     60
   ],
-  "paletteStatus": "Ink on warm paper, forest-green links, sage research figure",
+  "paletteStatus": "Ink and ultramarine on warm white; light and dark reading surfaces",
   "identityPalette": {
     "mint": "#A8CFC3",
     "beige": "#E8DFD0",
@@ -70,10 +70,10 @@
   },
   "paletteCandidates": {},
   "radius": {
-    "webPanel": 14,
+    "webPanel": 0,
     "webTable": 0,
     "pdfPanel": 5,
-    "webControl": 10
+    "webControl": 0
   },
   "artwork": {
     "field": "#23483E",
