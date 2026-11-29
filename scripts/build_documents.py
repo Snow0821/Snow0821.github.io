@@ -43,28 +43,38 @@ def html_block(block):
 
 
 def build():
+    from html_components import footer, nav
+
     css_version = sha256((ROOT / "cv/documents.css").read_bytes()).hexdigest()[:12]
+    site_version = sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:12]
     for slug, (title, filename) in DOCUMENTS.items():
         copy = read_copy(slug)
-        content = "\n".join(html_block(block) for page in copy["pages"] for block in page["blocks"])
+        sections = []
+        blocks = []
+        for page in copy["pages"]:
+            for block in page["blocks"]:
+                if block["role"] == "heading":
+                    key = "section-" + str(len(sections) + 1)
+                    sections.append(f'<a href="#{key}">{escape(block["text"])}</a>')
+                    blocks.append(f'<h2 id="{key}">{escape(block["text"])}</h2>')
+                else:
+                    blocks.append(html_block(block))
         date = copy["updated"]
         related = '<a href="../assets/Choi-Soon-Ho-CV-EN.pdf">English CV (PDF)</a>' if slug == "cv" else '<a href="../cv/">국문 CV</a>'
         html = f"""<!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="독립연구자이자 AI·CS 강사 최순호의 {title}">
-<title>최순호 · {title}</title><style>{css_tokens()}</style><link rel="stylesheet" href="../cv/documents.css?v={css_version}">
-</head><body>
-<a class="skip" href="#document">본문 바로가기</a>
-<header class="masthead"><a class="name" href="../">최순호</a>
-<nav aria-label="사이트 탐색"><a href="../">메인</a><a href="../portfolio/">포트폴리오</a><a href="../career/">전체 이력</a></nav></header>
-<main id="document"><header class="doc-intro"><h1>{title}</h1>
-<p>최순호 <span>·</span> 독립연구자 · AI·CS 강사</p>
-<div class="doc-actions"><a href="../assets/{filename}" download>PDF 다운로드</a>{related}
-<a href="mailto:sosaror@gmail.com">이메일</a></div></header>
-<article aria-label="{title}">{content}</article>
-<footer><time datetime="{date}">{date.replace('-', '.')} 기준</time><a href="../career/">전체 이력</a></footer>
-</main></body></html>
+<title>{title} · 최순호</title><style>{css_tokens()}</style>
+<link rel="stylesheet" href="/assets/site.css?v={site_version}">
+<link rel="stylesheet" href="../cv/documents.css?v={css_version}">
+</head><body data-page="reader"><a class="skip-link" href="#document">본문 바로가기</a>
+{nav('reader','ko')}<main class="shell" id="document">
+<a class="back-link" href="/documents/">문서 서가</a>
+<header class="reader-head"><div><h1>{title}</h1><p>최순호 · 독립연구자 · AI·CS 강사</p></div>
+<div class="doc-actions"><a class="pdf-action" href="../assets/{filename}" download>PDF 다운로드</a>{related}</div></header>
+<div class="reader-grid"><aside><h2>목차</h2><nav class="contents" aria-label="문서 목차">{''.join(sections)}</nav></aside>
+<article class="reader-text" aria-label="{title}">{''.join(blocks)}<p class="reader-date"><time datetime="{date}">{date.replace('-', '.')} 기준</time></p></article></div>
+</main>{footer('ko')}</body></html>
 """
         write_if_changed(ROOT / slug / "index.html", html.encode("utf-8"))
 

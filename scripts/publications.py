@@ -14,14 +14,14 @@ def detail(paper, lang):
     authors = h(' · '.join(display_authors(paper, lang)))
     description = f'<p>{local(paper["summary"],lang)}</p>' if paper.get('summary') else ''
     if paper.get('doi'):
-        sources = ' '.join(anchor(url, name, 'source-link', True)
+        sources = ' '.join(anchor(url, name, 'source-link')
                            for name, url in publication_links(paper))
     else:
-        sources = anchor(paper['url'], label('works.publication_link', lang), 'source-link', True)
+        sources = anchor(paper['url'], label('works.publication_link', lang), 'source-link')
     topics = ' / '.join(local(t,lang) for t in paper.get('topics',[]))
     return f'''<article class="paper record-row" id="paper-{pid}" data-paper="{pid}">
 <div class="row-margin"><span class="year">{paper['year']}</span><span>{venue}</span></div>
-<div><h3>{title}</h3><p class="byline">{authors}</p>
+<div><h2>{title}</h2><p class="byline">{authors}</p>
 <p class="bibliography">{h(venue_details(paper,lang))}</p>{description}
 <p class="paper-topics">{topics}</p>
 <div class="paper-actions" data-success="{label('works.copied', lang)}" data-failure="{label('works.failed',lang)}">

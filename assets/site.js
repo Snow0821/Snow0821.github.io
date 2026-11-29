@@ -1,8 +1,8 @@
 /* Links, language navigation and the full career record work without JavaScript. */
 (() => {
   const legacy = {
-    '#publications': 'portfolio/', '#snow-panel-publications': 'portfolio/',
-    '#teaching': 'career/', '#snow-panel-teaching': 'career/'
+    '#publications': 'portfolio/research/#papers', '#snow-panel-publications': 'portfolio/research/#papers',
+    '#teaching': 'career/#teaching', '#snow-panel-teaching': 'career/#teaching'
   };
   if (document.body.dataset.page === 'home' && legacy[location.hash]) {
     const english = document.documentElement.lang === 'en';
@@ -58,74 +58,76 @@
 
 for (const index of document.querySelectorAll('[data-work-index]')) {
   const cards = [...index.querySelectorAll('.work-entries > li')];
-  const links = [...index.querySelectorAll('[data-filter]')];
-  const more = index.querySelector('[data-expand]');
+  const filters = [...index.querySelectorAll('[data-filter]')];
+  const kinds = new Set(filters.map(link => link.dataset.filter));
+  const query = index.querySelector('input[type="search"]');
   const status = index.querySelector('[data-result-count]');
-  const switcher = document.querySelector('.language-link');
-  const validKinds = new Set(links.map(link => link.dataset.filter));
-  let expanded = false;
-  const featuredLimit = 5;
-  const directory = document.querySelector('.work-directory');
-  const detailSections = {research: document.getElementById('papers'), development: document.getElementById('projects')};
+  const empty = index.querySelector('[data-empty]');
+  const language = document.querySelector('.language-link');
+  const normalize = value => value.normalize('NFKC').toLocaleLowerCase().trim();
+  const searchable = cards.map(card => normalize(card.textContent + ' ' + card.dataset.search));
 
-  function renderIndex() {
-    const url = new URL(window.location.href);
-    const requested = url.searchParams.get('type');
-    let kind = validKinds.has(requested) ? requested : 'all';
-    const target = document.getElementById(url.hash.slice(1));
-    for (const [group, section] of Object.entries(detailSections)) {
-      if (kind !== 'all' && kind !== group && section.contains(target)) {
-        kind = group;
-        url.searchParams.set('type', group);
-        history.replaceState(null, '', url);
-      }
-    }
-    directory.hidden = kind === 'education';
-    for (const [group, section] of Object.entries(detailSections)) {
-      section.hidden = kind !== 'all' && kind !== group;
-      directory.querySelector('a[href="#' + section.id + '"]').hidden = section.hidden;
-    }
-    const matches = cards.filter(card => kind === 'all' || card.dataset.kind === kind);
-    const visible = new Set(kind === 'all' && !expanded ? matches.slice(0, featuredLimit) : matches);
-    for (const card of cards) card.hidden = !visible.has(card);
-    for (const link of links) {
+  function followBookmark() {
+    const id = location.hash.slice(1);
+    const oldHeading = { 'heading-papers': 'papers', 'heading-projects': 'projects' };
+    const target = document.getElementById(oldHeading[id] || id.replace(/^(?:ref|bib)-(?=\d{4}$)/, 'paper-'));
+    if (!target?.dataset.destination) return false;
+    location.replace(target.dataset.destination);
+    return true;
+  }
+
+  function render() {
+    const url = new URL(location.href);
+    const kind = kinds.has(url.searchParams.get('type')) ? url.searchParams.get('type') : 'all';
+    const phrase = url.searchParams.get('q') || '';
+    if (query.value !== phrase) query.value = phrase;
+    const words = normalize(phrase).split(/\s+/).filter(Boolean);
+    let count = 0;
+    cards.forEach((card, i) => {
+      card.hidden = (kind !== 'all' && card.dataset.kind !== kind) || !words.every(word => searchable[i].includes(word));
+      if (!card.hidden) count++;
+    });
+    for (const link of filters) {
       if (link.dataset.filter === kind) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    more.hidden = kind !== 'all' || matches.length <= featuredLimit;
-    more.textContent = expanded ? index.dataset.less : index.dataset.more.replace('{count}', matches.length - visible.size);
-    more.setAttribute('aria-expanded', String(expanded));
-    status.textContent = index.dataset.count.replace('{shown}', visible.size).replace('{total}', matches.length);
-    if (switcher) {
-      const target = new URL(switcher.href);
-      if (kind === 'all') target.searchParams.delete('type');
-      else target.searchParams.set('type', kind);
-      switcher.href = target.href;
-    }
+    status.textContent = index.dataset.count.replace('{shown}', count).replace('{total}', cards.length);
+    empty.hidden = count > 0;
+    const other = new URL(language.href);
+    other.search = url.search;
+    other.hash = document.getElementById(url.hash.slice(1)) ? url.hash : '';
+    language.href = other.href;
   }
 
-  index.querySelector('[data-filters]').hidden = false;
-  for (const link of links) {
+  function change(kind, phrase, push) {
+    const url = new URL(location.href);
+    url.hash = '';
+    if (kind && kind !== 'all') url.searchParams.set('type', kind);
+    else url.searchParams.delete('type');
+    if (phrase) url.searchParams.set('q', phrase);
+    else url.searchParams.delete('q');
+    if (url.href !== location.href) {
+      if (push) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+    }
+    render();
+  }
+
+  if (followBookmark()) continue;
+  for (const link of filters) {
     link.addEventListener('click', event => {
       if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const url = new URL(window.location.href);
-      url.hash = '';
-      if (link.dataset.filter === 'all') url.searchParams.delete('type');
-      else url.searchParams.set('type', link.dataset.filter);
-      if (url.href !== window.location.href) history.pushState(null, '', url);
-      const language = document.querySelector('.language-link');
-      if (language) { const target = new URL(language.href); target.hash = ''; language.href = target.href; }
-      expanded = false;
-      renderIndex();
+      change(link.dataset.filter, query.value, true);
     });
   }
-  more.addEventListener('click', () => {
-    expanded = !expanded;
-    renderIndex();
-    if (expanded) cards[featuredLimit].querySelector('a').focus();
+  query.addEventListener('input', () => change(new URL(location.href).searchParams.get('type'), query.value, false));
+  index.querySelector('[data-reset]').addEventListener('click', () => {
+    change('all', '', true);
+    query.focus();
   });
-  window.addEventListener('popstate', () => { expanded = false; renderIndex(); });
-  window.addEventListener('hashchange', renderIndex);
-  renderIndex();
+  window.addEventListener('popstate', () => { if (!followBookmark()) render(); });
+  window.addEventListener('hashchange', () => { if (!followBookmark()) render(); });
+  index.querySelector('[data-tools]').hidden = false;
+  render();
 }

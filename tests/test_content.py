@@ -197,7 +197,7 @@ class SharedContentTests(unittest.TestCase):
         self.assertNotIn('팀장', str(capstone))
         self.assertNotIn('team lead', str(capstone))
         for lang in ('ko', 'en'):
-            urls = [link.get('href') for link in page(lang, 'portfolio').iter('a')]
+            urls = [link.get('href') for link in page(lang, 'portfolio/projects').iter('a')]
             self.assertIn(capstone['url'], urls)
 
         self.assertEqual((rows['manlev']['start'],rows['manlev']['end']), ('2014','2015'))

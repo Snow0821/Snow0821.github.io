@@ -1,79 +1,22 @@
-"""Home, portfolio and career views built from the public record."""
+"""Generate the archive from the existing, bilingual public records."""
+from dataclasses import dataclass
 import json
 
 from content import (
-    DATA, ROOT, current_role_records, cv_filename, detail_program_titles, localized,
-    period, teaching_columns, teaching_detail_context, teaching_records, text,
+    DATA, ROOT, current_role_records, cv_filename, detail_program_titles, display_authors,
+    localized, period, teaching_columns, teaching_detail_context, teaching_records, text,
 )
-from html_components import anchor, h, label, local, route
+from html_components import FIELDS, anchor, field_nav, h, label, local, route
 from publications import detail as paper_detail, paper_title
 
 
 CAREER_SECTIONS = ('education', 'employment', 'teaching', 'training', 'credentials', 'awards', 'writing')
+KINDS = {'research': 'research', 'teaching': 'education', 'projects': 'development'}
+MEASURES = {'research': 'papers', 'teaching': 'courses', 'projects': 'software'}
 
 
-def link_line(url, title, metadata):
-    return f'<a class="index-link" href="{h(url)}"><div><p class="index-meta">{h(metadata)}</p><h3>{h(title)}</h3></div><span class="index-arrow" aria-hidden="true">↗</span></a>'
-
-
-def documents(lang='ko'):
-    core = '/assets/'
-    records = [
-        ('docprofile', None, 'Choi-Soon-Ho-Instructor-Profile-KO.pdf', 'KO'),
-        ('doccv', '/cv/' if lang == 'ko' else None, cv_filename(lang), lang.upper()),
-        ('doccareer', '/career-statement/', 'Choi-Soon-Ho-Career-Statement-KO.pdf', 'KO'),
-    ]
-    entries = []
-    for key, screen, file, language in records:
-        read = (anchor(screen, text('home.read',lang) + (' · KO' if lang != 'ko' else '')) if screen else '')
-        pdf = f'<a href="{core}{h(file)}" download>{label("home.pdf",lang)} <span class="file-language">{language}</span></a>'
-        if key == 'doccv':
-            other = 'en' if lang == 'ko' else 'ko'
-            pdf += f'<a href="{core}{h(cv_filename(other))}" download>{label("index.cv"+other,lang)} (PDF)</a>'
-        entries.append(f'<article class="document"><h3>{label("home."+key,lang)}</h3><p>{label("home."+key+"_desc",lang)}</p><div class="document-links">{pdf}{read}</div></article>')
-    return f'<section class="documents" id="documents"><h2>{label("home.docs",lang)}</h2><div class="document-list">{"".join(entries)}</div></section>'
-
-
-def home(lang):
-    works, career = route('work', lang), route('career', lang)
-    incheon = next(row for row in teaching_records() if row['course'] == 'incheon-creator')
-    course = teaching_columns(incheon, lang)
-    paper = next(p for p in DATA['papers'] if p['id'] == '2026')
-    paper_url = works + '#paper-' + paper['id']
-    paper_name = paper_title(paper, lang).split(':')[0]
-    venue = DATA['venues'][paper['venue']]
-    paper_credit = f"{localized(venue['short'], lang)} {paper['year']} · {localized(venue['publisher'], lang)}"
-    hero = f'''<section class="hero editorial-hero"><div class="hero-copy">
-<p class="profession" lang="en">AI · COMPUTER SCIENCE</p>
-<h1><span>{label('hero.title1',lang)}</span><span>{label('hero.title2',lang)}</span></h1>
-<p class="introduction">{label('editor.identity',lang)}</p><div class="hero-actions">
-{anchor(works+'?type=education',text('editor.teach',lang),'primary-link')}
-{anchor(works+'?type=research',text('editor.research',lang),'secondary-link')}</div></div>
-<a class="research-cover" href="{paper_url}" aria-label="{h(paper_title(paper,lang))}">
-<span class="cover-art" aria-hidden="true"></span>
-<span class="cover-title" lang="en">{h(paper_name)}</span>
-<span class="cover-caption">{label('editor.cover',lang)}</span></a></section>'''
-    selected = f'''<section class="selected-work"><div class="section-heading">
-<h2>{label('home.selected',lang)}</h2>{anchor(works,text('home.allwork',lang),'section-link')}</div>
-<div class="work-pair">{link_line(career+'#record-'+incheon['id'],course['subject'],text('index.education',lang)+'　/　'+course['provider'])}
-{link_line(paper_url,paper_name,text('editor.researchShort',lang)+'　/　'+paper_credit)}</div></section>'''
-    chart = f'''<figure class="quant-figure"><a class="figure-link" href="{works}#paper-2025">
-<img src="/assets/ternary-quantization.png" width="1536" height="924" alt="{label('figure.alt',lang)}" loading="lazy">
-<div class="figure-caption"><div><strong>{label('figure.name',lang)}</strong><span>{label('figure.caption',lang)}</span></div></div></a></figure>'''
-    activities = []
-    for position in current_role_records():
-        record = position.get('courseRecord') or position
-        org = localized(DATA['organizations'][position['organization']],lang)
-        activities.append(link_line(career+'#record-'+record['id'], localized(position['title'],lang),
-                                    org+' · '+period(record,lang)))
-    return hero + selected + f'''<div class="home-index">
-<section><div class="section-heading"><h2>{label('section.current_roles',lang)}</h2>
-{anchor(career,text('home.allcareer',lang),'section-link')}</div><p class="role-summary">{label('hero.body',lang)}</p>{''.join(activities)}</section>
-<section><div class="section-heading"><h2>{label('editor.figureSection',lang)}</h2></div>{chart}</section></div>''' + documents(lang)
-
-
-def page_head(title, desc, lang):
-    return f'<header class="page-intro"><h1>{label(title,lang)}</h1><p>{label(desc,lang)}</p></header>'
+def page_head(title, description, lang):
+    return f'<header class="page-intro"><h1>{label(title,lang)}</h1><p>{label(description,lang)}</p></header>'
 
 
 def section_shell(key, title, body):
@@ -85,108 +28,227 @@ def contents(entries, lang):
     return f'<nav class="contents" aria-label="{label("jump.sections",lang)}">{links}</nav>'
 
 
-def project(item, lang):
-    url = item.get('url')
-    link = anchor(url,text('works.project_link',lang),'source-link',True) if url else ''
-    return f'''<article class="record-row project" id="project-{h(item['id'])}">
-<div class="row-margin"><span class="year">{h(period(item,lang))}</span></div><div><h3>{local(item['title'],lang)}</h3>
-<p class="byline">{local(item['role'],lang)}</p><p>{local(item['description'],lang)}</p>{link}</div></article>'''
+def papers():
+    return sorted(DATA['papers'], key=lambda p: p['year'], reverse=True)
 
 
-def portfolio_links(lang, papers, projects):
-    rows = {}
-    for item in sorted(teaching_records(), key=lambda x: x['start'], reverse=True):
-        if item.get('careerCategory') == 'employment':
-            continue
-        fields = teaching_columns(item, lang)
-        context = fields['audience'] or fields['provider'] or fields['organization']
-        url = route('career',lang)+'#record-'+item['id']
-        rows[item['id']] = ('education', url, fields['subject'], context+' · '+fields['role'])
-    for paper in papers:
-        title = paper_title(paper,lang).split(':')[0] if paper['id']=='2026' else paper_title(paper,lang)
-        venue = localized(DATA['venues'][paper['venue']]['short'],lang)
-        rows[paper['id']] = ('research', '#paper-'+paper['id'], title, str(paper['year'])+' · '+venue)
-    for item in projects:
-        rows[item['id']] = ('development', '#project-'+item['id'], localized(item['title'],lang),
-                            localized(item['role'],lang)+' · '+period(item,lang))
-    return rows
+def project_records():
+    return sorted((p for p in DATA['otherExperience'] if p.get('portfolioProject')),
+                  key=lambda p: p['start'], reverse=True)
 
 
-def index_rows(lang, rows):
-    featured = ['incheon-ablearn-2026-11','2026','hanalife-2026-10','kimanna-capstone','algorithms-coderland-2023-03']
-    ordered = dict.fromkeys([key for key in featured if key in rows] + list(rows))
+def courses():
+    return sorted((r for r in teaching_records() if r.get('careerCategory') != 'employment'),
+                  key=lambda r: r['start'], reverse=True)
+
+
+@dataclass(frozen=True)
+class Entry:
+    field: str
+    url: str
+    title: str
+    meta: str
+    summary: str
+    search_text: str = ''
+
+
+def entries(lang):
+    items = {}
+    for p in papers():
+        venue = localized(DATA['venues'][p['venue']]['short'],lang)
+        terms = ' '.join([*display_authors(p,lang), p.get('doi') or '', localized(p['title'],lang)])
+        items[p['id']] = Entry('research', route('research',lang)+'#paper-'+p['id'],
+            paper_title(p,lang), f"{p['year']} · {venue}", localized(p['summary'],lang), terms)
+    for c in courses():
+        info = teaching_columns(c,lang)
+        context = ' · '.join(dict.fromkeys(s for s in (info['provider'],info['audience'],info['organization'],info['role']) if s))
+        terms = ' '.join(localized(d['title'],lang) for d in c.get('details',[]))
+        items[c['id']] = Entry('teaching', route('teaching',lang)+'#course-'+c['id'],
+            info['subject'], context, localized(c['summary'],lang), terms)
+    for p in project_records():
+        items[p['id']] = Entry('projects', route('projects',lang)+'#project-'+p['id'],
+            localized(p['title'],lang), localized(p['role'],lang)+' · '+period(p,lang), localized(p['description'],lang))
+    return items
+
+
+def art(field):
+    return f'<img class="plate-image" src="/assets/atlas-{field}.webp" width="1200" height="880" alt="">'
+
+
+def field_cover(field, lang, count, sample):
+    unit = label('archive.'+MEASURES[field],lang)
+    return f'''<a class="volume volume-{field}" href="{route(field,lang)}">
+<div class="plate">{art(field)}</div>
+<div class="volume-caption"><div class="volume-line"><h2>{label('archive.'+field,lang)}</h2><span class="volume-meta">{unit} · {count}</span></div>
+<p>{h(sample)}</p></div></a>'''
+
+
+def home(lang):
+    items = entries(lang)
+    profile = DATA['profile']
+    representatives = {items[t['representative']].field: items[t['representative']] for t in reversed(themes())}
+    samples = {f: v.title for f, v in representatives.items()}
+    samples['research'] = samples['research'].split(':')[0] + ' · ' + representatives['research'].meta
+    covers = ''.join(field_cover(f,lang,sum(r.field == f for r in items.values()),samples[f]) for f in FIELDS)
+    work = anchor(route('work',lang),text('archive.all',lang),'text-link')
+    featured = []
+    for key in ('2026','incheon-ablearn-2026-11','kimanna-capstone'):
+        item = items[key]
+        featured.append(f'''<li><a class="feature-link" href="{h(item.url)}"><span class="feature-kind">{label('archive.'+item.field,lang)}</span>
+<strong>{h(item.title)}</strong><small>{h(item.meta)}</small></a></li>''')
+    roles = []
+    for role in current_role_records():
+        record = role.get('courseRecord') or role
+        org = localized(DATA['organizations'][role['organization']],lang)
+        title = localized(role['title'],lang)
+        roles.append(f'<li>{anchor(route("career",lang)+"#record-"+record["id"],title)}<small>{h(org)} · {h(period(record,lang))}</small></li>')
+    documents_link = anchor(route('documents',lang),text('archive.documents',lang),'text-link')
+    cv_link = anchor('/assets/'+cv_filename(lang),text('hero.cv',lang)+' (PDF)','text-link')
+    return f'''<header class="archive-mast"><h1>{label('archive.home',lang)}</h1>
+<div class="mast-bio"><p>{local(profile['intro'],lang).replace(chr(10),'<br> ')}</p><span>{label('hero.role',lang)}</span></div></header>
+<section class="volumes" aria-label="{label('archive.featured',lang)}">{covers}</section>
+<div class="home-spread"><section class="featured"><div class="section-heading"><h2>{label('home.selected',lang)}</h2>{work}</div>
+<ul class="feature-list">{''.join(featured)}</ul></section>
+<aside class="profile-note"><h2>{label('section.current_roles',lang)}</h2><ul>{''.join(roles)}</ul>
+{anchor(route('career',lang),text('home.allcareer',lang),'text-link')}</aside></div>
+<section class="profile-band" id="documents"><div><h2>{label('archive.profile',lang)}</h2><p>{label('hero.body',lang)}</p></div>
+<div>{documents_link}{cv_link}</div></section>'''
+
+
+def field_head(field, lang):
+    return f'''<div class="collection-bar">{anchor(route('home',lang),text('archive.home',lang),'back-link')}{field_nav(lang,field)}</div>
+<header class="collection-head"><div><h1>{label('archive.'+field,lang)}</h1>
+<p>{label('archive.'+field+'Desc',lang)}</p></div><div class="chapter-art">{art(field)}</div></header>'''
+
+
+def research(lang):
+    records = papers()
+    toc = [(f"paper-{p['id']}",paper_title(p,lang)) for p in records]
+    body = ''.join(paper_detail(p,lang) for p in records)
+    chart = f'''<figure class="quant-figure"><a href="#paper-2025"><img src="/assets/ternary-quantization.png" width="1536" height="924" loading="lazy" alt="{label('figure.alt',lang)}"></a>
+<figcaption><strong>{label('figure.name',lang)}</strong><span>{label('figure.caption',lang)}</span></figcaption></figure>'''
+    return field_head('research',lang)+f'''<div class="reading-grid"><aside class="reading-rail">
+<h2>{label('works.papers',lang)}</h2>{contents(toc,lang)}{chart}</aside><div class="reading-body" id="papers">{body}</div></div>'''
+
+
+def teaching(lang):
+    items = entries(lang)
+    all_courses = courses()
+    leads = {t['representative'] for t in themes() if items[t['representative']].field == 'teaching'}
+    all_courses.sort(key=lambda course: course['id'] not in leads)
+    groups = []
+    menu = []
+    for group in DATA['teachingGroups']:
+        slug = group['id']
+        title = text(group['label'],lang)
+        menu.append((slug,title))
+        rows = []
+        for c in all_courses:
+            programming = DATA['courses'][c['course']]['group'] == 'programming'
+            if programming != (slug == 'programming'):
+                continue
+            item = items[c['id']]
+            url = route('career',lang)+'#record-'+c['id']
+            is_lead = c['id'] in leads
+            sequence = ''
+            if is_lead:
+                stages = ''.join(f'<div><dt>{local(d["title"],lang)}</dt><dd>{local(d["curriculum"],lang)}</dd></div>'
+                                 for d in c.get('details',[]) if d.get('curriculum'))
+                if stages:
+                    sequence = f'<dl class="course-sequence">{stages}</dl>'
+            case_label = f'<strong>{label("archive.case",lang)}</strong>' if is_lead else ''
+            css = 'course-row course-lead' if is_lead else 'course-row'
+            rows.append(f'''<article id="course-{h(c['id'])}" class="{css}"><div class="row-margin">{case_label}{h(period(c,lang))}</div>
+<div><h3>{h(item.title)}</h3><p class="byline">{h(item.meta)}</p><p>{h(item.summary)}</p>{sequence}
+{anchor(url,text('archive.detail',lang),'source-link')}</div></article>''')
+        groups.append(section_shell(slug,title,''.join(rows)))
+    return field_head('teaching',lang)+f'''<div class="reading-grid"><aside class="reading-rail">
+<h2>{label('archive.courses',lang)}</h2>{contents(menu,lang)}</aside><div class="reading-body">{''.join(groups)}</div></div>'''
+
+
+def projects(lang):
+    records = project_records()
+    theme = next(t for t in themes() if t['id'] == 'software-projects')
+    order = {key:i for i,key in enumerate([theme['representative'], *theme['related']])}
+    records.sort(key=lambda p:order.get(p['id'],len(order)))
+    projects_html = []
+    for item in records:
+        lead = item['id'] == theme['representative']
+        css = 'project-feature' if lead else 'project-entry'
+        link = anchor(item['url'],text('works.project_link',lang),'source-link') if item.get('url') else ''
+        caption = f'<p class="project-label">{label("archive.case",lang)}</p>' if lead else ''
+        projects_html.append(f'''<article class="{css}" id="project-{h(item['id'])}">
+<div>{caption}<h2>{local(item['title'],lang)}</h2><p class="project-meta">{h(period(item,lang))} · {local(item['role'],lang)}</p></div>
+<div class="project-description"><p>{local(item['description'],lang)}</p>{link}</div></article>''')
+    return field_head('projects',lang)+f'<section id="projects" class="project-collection" aria-label="{label("archive.software",lang)}">{"".join(projects_html)}</section>'
+
+
+def themes():
+    return json.loads((ROOT/'data/portfolio-themes.json').read_text(encoding='utf-8'))
+
+
+def theme_tree(lang, items):
     cards = []
-    for key in ordered:
-        kind, url, title, context = rows[key]
-        cards.append(f'<li data-kind="{kind}"><a href="{h(url)}"><span class="kind">{label("index."+kind,lang)}</span>'
-                     f'<span class="entry"><strong>{h(title)}</strong><small>{h(context)}</small></span>'
-                     '<span class="entry-arrow" aria-hidden="true">↗</span></a></li>')
-    return ''.join(cards)
-
-
-
-def theme_tree(lang, rows, papers, projects):
-    themes = json.loads((ROOT/'data/portfolio-themes.json').read_text())
-    evidence = {x['id']: x['summary'] for x in [*papers, *teaching_records()]}
-    evidence.update({x['id']: x['description'] for x in projects})
-    cards = []
-    seen = set()
-    for number, theme in enumerate(themes, 1):
-        root, children = theme['representative'], theme['related']
-        keys = [root, *children]
-        if len(keys) != len(set(keys)) or seen.intersection(keys) or any(key not in rows for key in keys):
+    used = set()
+    for theme in themes():
+        keys = [theme['representative'], *theme['related']]
+        if len(set(keys)) != len(keys) or used.intersection(keys) or any(k not in items for k in keys):
             raise ValueError(f"Invalid portfolio theme entries: {theme['id']}")
-        seen.update(keys)
-        kind, url, title, _ = rows[root]
-        if kind == 'research':
-            title = paper_title(next(p for p in papers if p['id'] == root), lang)
-        children_html = ''.join(
-            f'<li>{anchor(rows[key][1],rows[key][2])}</li>' for key in children
-        )
-        heading = 'theme-' + theme['id']
-        cards.append(f'''<li class="theme-branch" aria-labelledby="{h(heading)}">
-<span class="theme-number" aria-hidden="true">{number:02d}</span>
-<h3 id="{h(heading)}">{local(theme['title'],lang)}</h3>
-<div class="theme-evidence">
-<p class="theme-label">{label('themes.representative',lang)} <span aria-hidden="true">·</span> {label('index.'+kind,lang)}</p>
-{anchor(url,title,'theme-lead')}
-<p class="theme-summary">{local(evidence[root],lang)}</p>
-<p class="theme-label theme-related">{label('themes.related',lang)}</p>
-<ul class="theme-children">{children_html}</ul>
-</div></li>''')
-    return f'''<section class="theme-section" aria-labelledby="portfolio-themes">
-<h2 id="portfolio-themes">{label('themes.title',lang)}</h2>
-<div class="theme-intro"><p>{label('themes.intro',lang)}</p>{anchor('#all-activities',text('themes.all',lang))}</div>
-<ol class="theme-branches">{"".join(cards)}</ol></section>'''
+        used.update(keys)
+        lead = items[keys[0]]
+        related = ''.join('<li>'+anchor(items[k].url,items[k].title)+'</li>' for k in keys[1:])
+        cards.append(f'''<li><h3 id="theme-{h(theme['id'])}">{local(theme['title'],lang)}</h3>
+<div><span class="theme-label">{label('themes.representative',lang)}</span>{anchor(lead.url,lead.title,'theme-lead')}
+<p>{h(lead.summary)}</p></div><div><span class="theme-label">{label('themes.related',lang)}</span>
+<ul class="theme-children">{related}</ul></div></li>''')
+    return f'''<section class="theme-section"><h2 id="portfolio-themes">{label('themes.title',lang)}</h2>
+<ol class="theme-branches">{''.join(cards)}</ol></section>'''
 
 
 def portfolio(lang):
-    papers = sorted(DATA['papers'], key=lambda p:p['year'], reverse=True)
-    projects = sorted((p for p in DATA['otherExperience'] if p.get('portfolioProject')), key=lambda p:p['start'], reverse=True)
-    rows = portfolio_links(lang, papers, projects)
-    documents_list = [('home.docprofile','Choi-Soon-Ho-Instructor-Profile-KO.pdf'),
-                      ('index.cvko',cv_filename('ko')), ('index.cven',cv_filename('en')),
-                      ('home.doccareer','Choi-Soon-Ho-Career-Statement-KO.pdf')]
-    docs = ''.join(anchor('/assets/'+file,text(key,lang),'rail-doc',True) for key,file in documents_list)
+    items = entries(lang)
+    rows = []
+    for key,item in items.items():
+        # The old work-page bookmarks land on a real link even without JavaScript.
+        legacy_id = item.url.split('#')[1]
+        rows.append(f'''<li id="{h(legacy_id)}" data-kind="{KINDS[item.field]}" data-destination="{h(item.url)}" data-search="{h(item.search_text+" "+item.summary)}">
+<a href="{h(item.url)}"><span class="kind">{label('archive.'+item.field,lang)}</span>
+<span class="entry"><strong>{h(item.title)}</strong><small>{h(item.meta)}</small></span></a></li>''')
     filters = ''.join(f'<a class="index-filter" data-filter="{kind}" href="?type={kind}">{label("index."+kind,lang)}</a>'
-                      for kind in ('all','education','research','development'))
-    summary = h(text('index.count',lang,shown='{shown}',total='{total}'))
-    more = h(text('index.more',lang,count='{count}'))
-    catalogue = f'''<section class="catalogue" data-work-index data-count="{summary}" data-more="{more}" data-less="{label('index.less',lang)}">
-<div class="index-identity"><div class="index-word" lang="en" aria-hidden="true">Index.</div><p>{label('index.intro',lang)}</p></div>
-<aside class="index-docs"><h2>{label('home.docs',lang)}</h2>{docs}</aside>
-<div class="index-main" id="activity-list"><h1>{label('index.title',lang)}</h1>
-{theme_tree(lang,rows,papers,projects)}
-<h2 id="all-activities" class="all-activities">{label('themes.all',lang)}</h2>
-<nav class="index-filters" aria-label="{label('index.filters',lang)}" data-filters hidden>{filters}</nav>
-<ul class="work-entries" aria-label="{label('index.list',lang)}">{index_rows(lang,rows)}</ul>
-<div class="index-controls"><button type="button" class="more-entries" data-expand hidden></button>
-<span class="result-count" data-result-count role="status"></span></div></div></section>'''
-    publication_html = ''.join(paper_detail(p,lang) for p in papers)
-    project_html = ''.join(project(p,lang) for p in projects)
-    groups = [('papers',text('works.papers',lang)),('projects',text('works.projects',lang))]
-    return catalogue + f'''<div class="directory work-directory">{contents(groups,lang)}<div class="directory-body">
-{section_shell(*groups[0],publication_html)}{section_shell(*groups[1],project_html)}</div></div>'''
+                      for kind in ('all','research','education','development'))
+    fields = ''.join(f'<a id="{slug}" data-destination="{route(field,lang)}" href="{route(field,lang)}">{label("archive."+field,lang)}</a>'
+                     for field,slug in [('research','papers'),('teaching','courses'),('projects','projects')])
+    pattern = h(text('archive.results',lang,shown='{shown}',total='{total}'))
+    return page_head('nav.work','archive.indexIntro',lang)+f'''<section class="archive-index" id="activity-list" data-work-index data-count="{pattern}">
+<aside class="index-aside"><h2>{label('archive.route',lang)}</h2><nav aria-label="{label('archive.route',lang)}">{fields}</nav></aside>
+<div class="index-results"><h2 id="all-activities">{label('themes.all',lang)}</h2>
+<div class="index-tools" data-tools hidden><label class="search-field"><span>{label('archive.query',lang)}</span>
+<input type="search" name="q" autocomplete="off" placeholder="{label('archive.placeholder',lang)}"></label>
+<nav class="index-filters" aria-label="{label('index.filters',lang)}">{filters}</nav>
+<span data-result-count role="status" aria-live="polite"></span></div>
+<ul class="work-entries">{''.join(rows)}</ul>
+<div class="empty-results" data-empty hidden><p>{label('archive.noResults',lang)}</p><button type="button" data-reset>{label('archive.reset',lang)}</button></div>
+</div></section>'''+theme_tree(lang,items)
+
+
+def documents(lang='ko'):
+    records = [
+        ('cv-ko','archive.cvko',cv_filename('ko'),'ko',2,'home.doccv_desc','/cv/'),
+        ('cv-en','archive.cven',cv_filename('en'),'en',3,'home.doccv_desc',None),
+        ('statement','home.doccareer','Choi-Soon-Ho-Career-Statement-KO.pdf','ko',4,'home.doccareer_desc','/career-statement/'),
+        ('instructor','home.docprofile','Choi-Soon-Ho-Instructor-Profile-KO.pdf','ko',1,'home.docprofile_desc',None),
+    ]
+    cards = []
+    for key,title,file,language,pages,desc,reader in records:
+        path = '/assets/'+file
+        read = anchor(reader,text('archive.read',lang)+(' · KO' if lang=='en' else ''),'text-link') if reader else ''
+        count = text('archive.page',lang) if pages == 1 else text('archive.pages',lang,n=pages)
+        cards.append(f'''<article id="{key}" class="doc-card"><a class="doc-thumb" href="{h(reader or path)}" aria-label="{label(title,lang)}">
+<img src="/assets/atlas-doc-{key}.webp" width="340" height="481" alt="" loading="lazy"></a><div>
+<p class="doc-meta">{label('archive.'+language,lang)} · PDF · {h(count)}</p><h2>{label(title,lang)}</h2>
+<p>{label(desc,lang)}</p><div class="doc-links">{anchor(path,text('archive.download',lang),'text-link')}{read}</div></div></article>''')
+    return page_head('archive.documents','archive.docIntro',lang)+f'<div class="doc-shelf">{"".join(cards)}</div>'
+
 
 
 def record_row(record_id, date, title, metadata='', summary='', extra=''):

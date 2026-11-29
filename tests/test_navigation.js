@@ -1,4 +1,4 @@
-/* The three routes and the language switch are ordinary, bookmarkable links. */
+/* The archive routes and the language switch are ordinary, bookmarkable links. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,16 +17,20 @@ function attribute(markup, name) {
 }
 
 for (const lang of ['ko', 'en']) {
-  for (const tab of ['', 'portfolio', 'career']) {
+  for (const tab of ['', 'portfolio', 'portfolio/research', 'portfolio/teaching', 'portfolio/projects', 'career', 'documents']) {
     const url = origin + route(lang, tab);
     const html = fs.readFileSync(path.join(root, route(lang, tab), 'index.html'), 'utf8');
     const menu = html.match(/<nav\b[^>]*\bsite-nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
     const links = [...menu.matchAll(/<a\b[^>]*>/g)].map(item => item[0]);
     assert.deepEqual(links.map(link => new URL(attribute(link, 'href'), url).pathname),
-      ['', 'portfolio', 'career'].map(name => route(lang, name)));
-    const selected = links.filter(link => attribute(link, 'aria-current') === 'page');
+      ['portfolio', 'career', 'documents'].map(name => route(lang, name)));
+    const brand = html.match(/<a class="wordmark"[^>]*>/)[0];
+    assert.equal(attribute(brand, 'href'), route(lang, ''));
+    const selected = [brand, ...links].filter(link => attribute(link, 'aria-current'));
     assert.equal(selected.length, 1);
-    assert.equal(new URL(attribute(selected[0], 'href'), url).pathname, route(lang, tab));
+    const child = tab.startsWith('portfolio/');
+    assert.equal(attribute(selected[0], 'aria-current'), child ? 'location' : 'page');
+    assert.equal(new URL(attribute(selected[0], 'href'), url).pathname, route(lang, child ? 'portfolio' : tab));
     const switcher = [...html.matchAll(/<a\b[^>]+>/g)].map(item => item[0]).find(link => attribute(link, 'class')?.includes('language-link'));
     const other = lang === 'ko' ? 'en' : 'ko';
     assert.equal(attribute(switcher, 'hreflang'), other);
@@ -51,9 +55,9 @@ function visit(lang, page, hash) {
   return {location, language, listeners, redirects};
 }
 for (const lang of ['ko','en']) {
-  for (const [hash, tab] of [['#publications','portfolio'],['#snow-panel-publications','portfolio'],
-                             ['#teaching','career'],['#snow-panel-teaching','career']]) {
-    assert.deepEqual(visit(lang,'home',hash).redirects, [route(lang,tab)]);
+  for (const [hash, target] of [['#publications','portfolio/research/#papers'],['#snow-panel-publications','portfolio/research/#papers'],
+                             ['#teaching','career/#teaching'],['#snow-panel-teaching','career/#teaching']]) {
+    assert.deepEqual(visit(lang,'home',hash).redirects, [route(lang,'') + target]);
   }
   const live = visit(lang,'career','#credentials');
   assert.deepEqual(live.redirects, []);

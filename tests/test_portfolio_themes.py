@@ -7,7 +7,7 @@ from rendered_site import ROOT, page, text
 
 
 class PortfolioThemesTests(unittest.TestCase):
-    def test_branches_precede_the_index_and_link_to_existing_public_details(self):
+    def test_search_precedes_reading_lists_and_both_link_to_full_records(self):
         themes = json.loads((ROOT / 'data/portfolio-themes.json').read_text())
         for lang in ('ko', 'en'):
             doc = page(lang, 'portfolio')
@@ -15,7 +15,7 @@ class PortfolioThemesTests(unittest.TestCase):
             self.assertEqual(len(trees), 1)
             cards = trees[0].findall('li')
             self.assertEqual(len(cards), len(themes))
-            self.assertLess(list(doc.iter()).index(trees[0]),
+            self.assertGreater(list(doc.iter()).index(trees[0]),
                             list(doc.iter()).index(doc.find('.//ul[@class="work-entries"]')))
             index_urls = {node.get('href') for node in doc.find('.//ul[@class="work-entries"]').iter('a')}
             for card, theme in zip(cards, themes):
@@ -28,5 +28,31 @@ class PortfolioThemesTests(unittest.TestCase):
                     self.assertIn(url, index_urls)
                     path = urlsplit(url)
                     self.assertTrue(path.fragment.endswith('-' + key))
-                    target = page(lang, 'career') if path.path else doc
+                    target = page(lang, path.path.removeprefix('/en/').strip('/'))
                     self.assertIsNotNone(target.find(f'.//*[@id="{path.fragment}"]'), url)
+
+    def test_all_public_work_is_reachable_with_and_without_scripting(self):
+        records = json.loads((ROOT/'data/portfolio.json').read_text(encoding='utf-8'))
+        expected = {
+            'paper-' + p['id'] for p in records['papers']
+        } | {
+            'project-' + p['id'] for p in records['otherExperience'] if p.get('portfolioProject')
+        } | {
+            'course-' + c['id'] for c in records['teaching'] if c.get('careerCategory') != 'employment'
+        }
+        for lang in ('ko', 'en'):
+            home = page(lang)
+            covers = home.find('.//section[@class="volumes"]').findall('a')
+            prefix = '/en' if lang == 'en' else ''
+            self.assertEqual([a.get('href') for a in covers],
+                             [prefix+'/portfolio/'+field+'/' for field in ('research','teaching','projects')])
+            rows = page(lang,'portfolio').find('.//ul[@class="work-entries"]').findall('li')
+            self.assertEqual({r.get('id') for r in rows}, expected)
+            self.assertEqual(len(rows), len(expected))
+            for row in rows:
+                self.assertNotIn('hidden', row.attrib)
+                link = row.find('a').get('href')
+                self.assertEqual(link, row.get('data-destination'))
+                url = urlsplit(link)
+                target = page(lang, url.path.removeprefix('/en/').strip('/'))
+                self.assertIsNotNone(target.find(f'.//*[@id="{url.fragment}"]'))

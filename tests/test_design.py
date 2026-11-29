@@ -104,7 +104,7 @@ class PublicDesignTests(unittest.TestCase):
 
     def test_each_publication_has_working_citation_and_bibtex_targets(self):
         for lang in LANGUAGES:
-            works = page(lang,'portfolio')
+            works = page(lang,'portfolio/research')
             self.assertEqual(len(works.findall('.//*[@data-paper]')), 3)
             for paper in DATA['papers']:
                 article = works.find(f'.//*[@id="paper-{paper["id"]}"]')
@@ -121,7 +121,7 @@ class PublicDesignTests(unittest.TestCase):
     def test_featured_paper_links_and_citation_match_in_both_languages(self):
         doi = '10.1109/IJCNN69854.2026.11729684'
         for lang in LANGUAGES:
-            matches = page(lang, 'portfolio').findall('.//article[@id="paper-2026"]')
+            matches = page(lang, 'portfolio/research').findall('.//article[@id="paper-2026"]')
             self.assertEqual(len(matches), 1)
             article = matches[0]
             self.assertEqual({a.text: a.get('href') for a in article.iter('a')}, {
@@ -171,7 +171,7 @@ class PublicDesignTests(unittest.TestCase):
 
     def test_quantization_figure_links_to_the_paper_and_has_an_alternative(self):
         for lang in LANGUAGES:
-            figure = page(lang).find('.//figure')
+            figure = page(lang,'portfolio/research').find('.//figure')
             self.assertIsNotNone(figure)
             image = figure.find('.//img')
             self.assertGreater(len(image.get('alt','')), 10)
