@@ -69,7 +69,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .text-link, .source-link, .back-link { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 620; }
 
 
-/* The three covers form a single shelf. On phones it becomes an illustrated list. */
+/* Compact covers keep the two primary fields and their work visible together. */
 .archive-mast, .page-intro { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(16rem, .75fr); align-items: end; gap: 2rem; padding-block: clamp(2rem, 5vw, 5.3rem) clamp(1.65rem, 3vw, 3rem); }
 .archive-mast h1, .page-intro h1, .collection-head h1 {
   font-size: clamp(3.2rem, 6.7vw, 7.4rem); line-height: 1.06; font-weight: 730; letter-spacing: -.085em;
@@ -79,20 +79,20 @@ html[lang=en] :is(.archive-mast, .page-intro, .collection-head) h1 { letter-spac
 .mast-bio p { font-size: clamp(1.01rem, 1.35vw, 1.32rem); font-weight: 540; line-height: 1.5; letter-spacing: -.018em; }
 .mast-bio span { display: block; color: var(--secondary); font-size: .87rem; margin-top: .52rem; }
 .page-intro p { max-width: 34em; color: var(--secondary); }
-.volumes { display: grid; grid-template-columns: 1.17fr 1fr .9fr; gap: clamp(.65rem, 1.4vw, 1.5rem); }
-.volume { min-width: 0; color: var(--ink); text-decoration: none; }
-.plate { height: clamp(12.5rem, 23.8vw, 23.6rem); overflow: hidden; background: var(--tint); }
+.volumes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 3.8vw, 4rem); }
+.volume { min-width: 0; display: grid; grid-template-columns: clamp(7.2rem, 16vw, 14.4rem) minmax(0, 1fr); align-items: center; gap: clamp(.9rem, 1.8vw, 1.8rem); padding-block: 1rem; border-block: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.plate { aspect-ratio: 15 / 11; overflow: hidden; background: var(--tint); }
 .plate-image { width: 100%; height: 100%; object-fit: cover; }
 .volume:hover h2, .volume:focus-visible h2 { color: var(--accent); }
 
-.volume-caption { padding-top: .85rem; }
-.volume-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; }
+.volume-caption { min-width: 0; }
+.volume-line { display: flex; justify-content: flex-start; align-items: baseline; flex-wrap: wrap; gap: .1rem .5rem; }
 .volume-meta { color: var(--secondary); font-size: .81rem; font-weight: 540; }
 
 .volume h2 { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(1.85rem, 3.15vw, 3.5rem); font-weight: 680; letter-spacing: -.065em; margin: .14rem 0 .33rem; }
 
 .volume p { color: var(--secondary); font-size: .93rem; }
-.home-spread { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 6rem); margin-top: clamp(2.75rem, 5.8vw, 6.4rem); }
+.home-spread { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 6rem); margin-top: clamp(2rem, 3.3vw, 3.5rem); }
 .section-heading { display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; }
 .section-heading h2, .profile-note h2, .profile-band h2, .theme-section>h2, .index-results>h2 { font-size: clamp(1.35rem, 2.1vw, 2.1rem); font-weight: 660; letter-spacing: -.04em; }
 .featured, .profile-note, .profile-band { border-top: 2px solid var(--ink); padding-top: .85rem; }
@@ -117,9 +117,9 @@ html[lang=en] :is(.archive-mast, .page-intro, .collection-head) h1 { letter-spac
 .field-nav { display: flex; gap: 1.2rem; }
 .field-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; text-decoration: none; }
 .field-nav a[aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: .4em; }
-.collection-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 40%); gap: 2rem; align-items: center; padding-block: .45rem 1.8rem; border-bottom: 2px solid var(--ink); }
+.collection-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(10rem, 16vw, 13rem); gap: 2rem; align-items: center; padding-block: .45rem 1.8rem; border-bottom: 2px solid var(--ink); }
 .collection-head p { margin: 1rem 0 0; font-size: clamp(1rem, 1.7vw, 1.55rem); color: var(--secondary); }
-.chapter-art { height: clamp(9rem, 15.2vw, 15rem); overflow: hidden; background: var(--tint); }
+.chapter-art { aspect-ratio: 15 / 11; overflow: hidden; background: var(--tint); }
 .reading-grid, .directory, .archive-index { display: grid; grid-template-columns: minmax(12.5rem, .68fr) minmax(0, 2.12fr); gap: clamp(2rem, 6vw, 7rem); }
 .reading-grid, .directory { padding-top: 2.2rem; }
 .directory, .archive-index { border-top: 2px solid var(--ink); }
@@ -193,7 +193,6 @@ html[lang=en] .paper h2 { font-family: Georgia, var(--serif); }
 @media (max-width: 920px) {
   .home-spread { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem; }
   .reading-grid, .directory, .archive-index { grid-template-columns: minmax(10rem, .67fr) minmax(0, 2fr); gap: 2rem; }
-  .volumes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .profile-band { align-items: start; flex-direction: column; gap: .6rem; }
   .doc-card { grid-template-columns: 1fr; align-content: start; gap: .8rem; }
   .doc-thumb img { width: min(10rem, 100%); }
@@ -211,9 +210,7 @@ html[lang=en] .paper h2 { font-family: Georgia, var(--serif); }
   .mast-bio p br { display: none; }
   .mast-bio span { margin-top: .22rem; }
   .volumes { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
-  .volume { display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr); align-items: center; gap: 1.05rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .plate { height: auto; aspect-ratio: 1.48; }
-  .volume-caption { padding: 0; }
+  .volume { grid-template-columns: clamp(5rem, 24vw, 8rem) minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-top: 0; }
   .volume p { font-size: .84rem; line-height: 1.42; }
   .volume-meta { font-size: .74rem; }
   .volume h2 { font-size: clamp(1.65rem, 5.3vw, 2.5rem); }
@@ -221,7 +218,7 @@ html[lang=en] .paper h2 { font-family: Georgia, var(--serif); }
   .home-spread { gap: 2rem; }
   .collection-head { grid-template-columns: minmax(0,1fr) minmax(6rem,33%); gap: .8rem; }
   .collection-head h1 { font-size: clamp(2.7rem, 9vw, 4rem); }
-  .chapter-art { height: clamp(6rem, 21vw, 9rem); }
+  .chapter-art { max-width: 7rem; justify-self: end; width: 100%; }
   .collection-head p { margin-top: .65rem; font-size: .92rem; }
   .field-nav { gap: .8rem; }
   .reading-grid, .directory, .archive-index { padding-top: 1.2rem; gap: 1.65rem; }

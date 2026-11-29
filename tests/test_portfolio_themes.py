@@ -45,7 +45,8 @@ class PortfolioThemesTests(unittest.TestCase):
             covers = home.find('.//section[@class="volumes"]').findall('a')
             prefix = '/en' if lang == 'en' else ''
             self.assertEqual([a.get('href') for a in covers],
-                             [prefix+'/portfolio/'+field+'/' for field in ('research','teaching','projects')])
+                             [prefix+'/portfolio/'+field+'/' for field in ('research','teaching')])
+            self.assertFalse(any('/portfolio/projects/' in a.get('href', '') for a in home.iter('a')))
             rows = page(lang,'portfolio').find('.//ul[@class="work-entries"]').findall('li')
             self.assertEqual({r.get('id') for r in rows}, expected)
             self.assertEqual(len(rows), len(expected))

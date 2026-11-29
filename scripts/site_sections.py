@@ -6,7 +6,7 @@ from content import (
     DATA, ROOT, current_role_records, cv_filename, detail_program_titles, display_authors,
     localized, period, teaching_columns, teaching_detail_context, teaching_records, text,
 )
-from html_components import FIELDS, anchor, field_nav, h, label, local, route
+from html_components import anchor, field_nav, h, label, local, route
 from publications import detail as paper_detail, paper_title
 
 
@@ -89,10 +89,10 @@ def home(lang):
     representatives = {items[t['representative']].field: items[t['representative']] for t in reversed(themes())}
     samples = {f: v.title for f, v in representatives.items()}
     samples['research'] = samples['research'].split(':')[0] + ' · ' + representatives['research'].meta
-    covers = ''.join(field_cover(f,lang,sum(r.field == f for r in items.values()),samples[f]) for f in FIELDS)
+    covers = ''.join(field_cover(f,lang,sum(r.field == f for r in items.values()),samples[f]) for f in ('research','teaching'))
     work = anchor(route('work',lang),text('archive.all',lang),'text-link')
     featured = []
-    for key in ('2026','incheon-ablearn-2026-11','kimanna-capstone'):
+    for key in ('2026','incheon-ablearn-2026-11'):
         item = items[key]
         featured.append(f'''<li><a class="feature-link" href="{h(item.url)}"><span class="feature-kind">{label('archive.'+item.field,lang)}</span>
 <strong>{h(item.title)}</strong><small>{h(item.meta)}</small></a></li>''')
